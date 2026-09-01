@@ -1,3 +1,4 @@
+export const EXT_BREPS = 'EXT_breps';
 export const EXT_MESH_GPU_INSTANCING = 'EXT_mesh_gpu_instancing';
 export const EXT_MESH_FEATURES = 'EXT_mesh_features';
 export const EXT_MESHOPT_COMPRESSION = 'EXT_meshopt_compression';
