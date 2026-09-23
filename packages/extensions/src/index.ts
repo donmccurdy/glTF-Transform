@@ -1,5 +1,5 @@
 import type { Extension } from '@gltf-transform/core';
-import { EXTBREPS } from './ext-breps/index.js';
+import { EXTBREP } from './ext-brep/index.js';
 import { EXTMeshFeatures } from './ext-mesh-features/index.js';
 import { EXTMeshGPUInstancing } from './ext-mesh-gpu-instancing/index.js';
 import { EXTMeshoptCompression } from './ext-meshopt-compression/index.js';
@@ -59,7 +59,7 @@ export const KHRONOS_EXTENSIONS: (typeof Extension)[] = [
 ];
 
 export const ALL_EXTENSIONS: (typeof Extension)[] = [
-	EXTBREPS,
+	EXTBREP,
 	EXTMeshGPUInstancing,
 	EXTMeshFeatures,
 	EXTMeshoptCompression,
@@ -69,7 +69,7 @@ export const ALL_EXTENSIONS: (typeof Extension)[] = [
 	...KHRONOS_EXTENSIONS,
 ];
 
-export * from './ext-breps/index.js';
+export * from './ext-brep/index.js';
 export * from './ext-mesh-features/index.js';
 export * from './ext-mesh-gpu-instancing/index.js';
 export * from './ext-mesh-gpu-instancing/index.js';
