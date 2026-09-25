@@ -1,4 +1,4 @@
-export const BREP_ARRAY_KEYS = [
+export const BREP_ACCESSOR_KEYS = [
 	/**
 	 * BREPs.
 	 */
@@ -59,11 +59,11 @@ export const BREP_ARRAY_KEYS = [
 	 * Edge Curves.
 	 * See OpenUSD Schema: BrepCurve3dNurbAPI
 	 */
-	'edgeCurveNurbVertexCount',
-	'edgeCurveNurbControlVertices',
-	'edgeCurveNurbOrder',
-	'edgeCurveNurbKnots',
-	'edgeCurveNurbWeights',
+	'edgeCurveNurbsVertexCount',
+	'edgeCurveNurbsControlVertices',
+	'edgeCurveNurbsOrder',
+	'edgeCurveNurbsKnots',
+	'edgeCurveNurbsWeights',
 
 	/**
 	 * Wire Edges.
@@ -76,11 +76,11 @@ export const BREP_ARRAY_KEYS = [
 	 * Wire Edge Curves.
 	 * See OpenUSD Schema: BrepCurve3dNurbAPI
 	 */
-	'wireEdgeCurveNurbVertexCount',
-	'wireEdgeCurveNurbControlVertices',
-	'wireEdgeCurveNurbOrder',
-	'wireEdgeCurveNurbKnots',
-	'wireEdgeCurveNurbWeights',
+	'wireEdgeCurveNurbsVertexCount',
+	'wireEdgeCurveNurbsControlVertices',
+	'wireEdgeCurveNurbsOrder',
+	'wireEdgeCurveNurbsKnots',
+	'wireEdgeCurveNurbsWeights',
 
 	/**
 	 * Vertices.
@@ -93,22 +93,22 @@ export const BREP_ARRAY_KEYS = [
 	 * UV Trim Curves.
 	 * See OpenUSD Schema: BrepCurveUvNurbAPI
 	 */
-	'curveUvNurbControlVertices',
-	'curveUvNurbVertexCount',
-	'curveUvNurbOrder',
-	'curveUvNurbKnots',
-	'curveUvNurbWeights',
+	'uvCurveNurbsVertexCount',
+	'uvCurveNurbsControlVertices',
+	'uvCurveNurbsOrder',
+	'uvCurveNurbsKnots',
+	'uvCurveNurbsWeights',
 
 	/**
 	 * Surfaces.
 	 * See OpenUSD Schema: BrepSurfaceNurbAPI
 	 */
-	'surfaceNurbControlVertices',
-	'surfaceNurbUVertexCount',
-	'surfaceNurbVVertexCount',
-	'surfaceNurbUOrder',
-	'surfaceNurbVOrder',
-	'surfaceNurbUKnots',
-	'surfaceNurbVKnots',
-	'surfaceNurbWeights',
+	'surfaceNurbsVertexCountU',
+	'surfaceNurbsVertexCountV',
+	'surfaceNurbsControlVertices',
+	'surfaceNurbsOrderU',
+	'surfaceNurbsOrderV',
+	'surfaceNurbsKnotsU',
+	'surfaceNurbsKnotsV',
+	'surfaceNurbsWeights',
 ] as const;

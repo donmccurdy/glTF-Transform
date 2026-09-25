@@ -1,3 +1,3 @@
-import type { BREP_ARRAY_KEYS } from './constants.js';
+import type { BREP_ACCESSOR_KEYS } from './constants.js';
 
-export type BREPArrayKey = (typeof BREP_ARRAY_KEYS)[number];
+export type BREPAccessorKey = (typeof BREP_ACCESSOR_KEYS)[number];

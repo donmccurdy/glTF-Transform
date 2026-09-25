@@ -1,10 +1,10 @@
 import { type Accessor, Extension, PropertyType, type ReaderContext, type WriterContext } from '@gltf-transform/core';
 import { EXT_BREP } from '../constants.js';
 import { BREP_ATTRIBUTE, BREPArray } from './brep-array.js';
-import { BREP_ARRAY_KEYS } from './constants.js';
-import type { BREPArrayKey } from './types.js';
+import { BREP_ACCESSOR_KEYS } from './constants.js';
+import type { BREPAccessorKey } from './types.js';
 
-type BREPArrayDef = Record<BREPArrayKey, number>;
+type BREPArrayDef = Record<BREPAccessorKey, number>;
 
 /**
  * TODO.
@@ -34,7 +34,7 @@ export class EXTBREP extends Extension {
 			const brepArray = this.createBREPArray();
 
 			for (const key in brepArrayDef) {
-				const accessorKey = key as BREPArrayKey;
+				const accessorKey = key as BREPAccessorKey;
 				const accessorIndex = brepArrayDef[accessorKey];
 				brepArray.setAccessor(accessorKey, context.accessors[accessorIndex]);
 			}
@@ -79,7 +79,7 @@ export class EXTBREP extends Extension {
 				const nodeDef = jsonDoc.json.nodes![nodeIndex];
 				const brepArrayDef: Partial<BREPArrayDef> = {};
 
-				for (const key of BREP_ARRAY_KEYS) {
+				for (const key of BREP_ACCESSOR_KEYS) {
 					const accessor = brepArray.getAccessor(key);
 					if (accessor) {
 						brepArrayDef[key] = context.accessorIndexMap.get(accessor);

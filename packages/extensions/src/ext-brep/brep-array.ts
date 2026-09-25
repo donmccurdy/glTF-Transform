@@ -1,10 +1,10 @@
 import { type Accessor, ExtensionProperty, type IProperty, type Nullable, PropertyType } from '@gltf-transform/core';
 import type { RefKeys } from 'property-graph';
 import { EXT_BREP } from '../constants.js';
-import { BREP_ARRAY_KEYS } from './constants.js';
-import type { BREPArrayKey } from './types.js';
+import { BREP_ACCESSOR_KEYS } from './constants.js';
+import type { BREPAccessorKey } from './types.js';
 
-type IBREPArray = IProperty & Record<BREPArrayKey, Accessor>;
+type IBREPArray = IProperty & Record<BREPAccessorKey, Accessor>;
 
 // See BufferViewUsage in `writer-context.ts`.
 export const BREP_ATTRIBUTE = 'BREP_ATTRIBUTE';
@@ -27,7 +27,7 @@ export class BREPArray extends ExtensionProperty<IBREPArray> {
 	protected getDefaults(): Nullable<IBREPArray> {
 		return Object.assign(
 			super.getDefaults() as IProperty,
-			Object.fromEntries(BREP_ARRAY_KEYS.map((key) => [key, null])) as Nullable<IBREPArray>,
+			Object.fromEntries(BREP_ACCESSOR_KEYS.map((key) => [key, null])) as Nullable<IBREPArray>,
 		);
 	}
 
