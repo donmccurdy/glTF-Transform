@@ -1,16 +1,18 @@
-import { type Accessor, ExtensionProperty, type IProperty, type Nullable, PropertyType } from '@gltf-transform/core';
+import {
+	type Accessor,
+	ExtensionProperty,
+	type IExtensibleProperty,
+	type Nullable,
+	PropertyType,
+} from '@gltf-transform/core';
 import type { RefKeys } from 'property-graph';
 import { EXT_BREP } from '../constants.js';
-import { BREP_ACCESSOR_KEYS } from './constants.js';
-import type { BREPAccessorKey } from './types.js';
+import { BREP_ACCESSOR_KEYS, BREP_ATTRIBUTE, type BREPAccessorKey } from './constants.js';
 
-type IBREPArray = IProperty & Record<BREPAccessorKey, Accessor>;
-
-// See BufferViewUsage in `writer-context.ts`.
-export const BREP_ATTRIBUTE = 'BREP_ATTRIBUTE';
+type IBREPArray = IExtensibleProperty & Record<BREPAccessorKey, Accessor>;
 
 /**
- * TODO. See {@link EXTBREPS}.
+ * TODO. See {@link EXTBREP}.
  */
 export class BREPArray extends ExtensionProperty<IBREPArray> {
 	public static EXTENSION_NAME: typeof EXT_BREP = EXT_BREP;
@@ -26,7 +28,7 @@ export class BREPArray extends ExtensionProperty<IBREPArray> {
 
 	protected getDefaults(): Nullable<IBREPArray> {
 		return Object.assign(
-			super.getDefaults() as IProperty,
+			super.getDefaults() as IExtensibleProperty,
 			Object.fromEntries(BREP_ACCESSOR_KEYS.map((key) => [key, null])) as Nullable<IBREPArray>,
 		);
 	}

@@ -1,3 +1,6 @@
+// See BufferViewUsage in `writer-context.ts`.
+export const BREP_ATTRIBUTE = 'BREP_ATTRIBUTE';
+
 export const BREP_ACCESSOR_KEYS = [
 	/**
 	 * BREPs.
@@ -56,16 +59,6 @@ export const BREP_ACCESSOR_KEYS = [
 	'edgeVertexIndices',
 
 	/**
-	 * Edge Curves.
-	 * See OpenUSD Schema: BrepCurve3dNurbAPI
-	 */
-	'edgeCurveNurbsVertexCount',
-	'edgeCurveNurbsControlVertices',
-	'edgeCurveNurbsOrder',
-	'edgeCurveNurbsKnots',
-	'edgeCurveNurbsWeights',
-
-	/**
 	 * Wire Edges.
 	 */
 	'wireEdgeCurveType',
@@ -73,42 +66,11 @@ export const BREP_ACCESSOR_KEYS = [
 	'wireEdgeVertexIndices',
 
 	/**
-	 * Wire Edge Curves.
-	 * See OpenUSD Schema: BrepCurve3dNurbAPI
-	 */
-	'wireEdgeCurveNurbsVertexCount',
-	'wireEdgeCurveNurbsControlVertices',
-	'wireEdgeCurveNurbsOrder',
-	'wireEdgeCurveNurbsKnots',
-	'wireEdgeCurveNurbsWeights',
-
-	/**
 	 * Vertices.
 	 * See OpenUSD Schema: BrepPointAPI
 	 */
 	'vertexPointType',
 	'vertexPointPosition',
-
-	/**
-	 * UV Trim Curves.
-	 * See OpenUSD Schema: BrepCurveUvNurbAPI
-	 */
-	'uvCurveNurbsVertexCount',
-	'uvCurveNurbsControlVertices',
-	'uvCurveNurbsOrder',
-	'uvCurveNurbsKnots',
-	'uvCurveNurbsWeights',
-
-	/**
-	 * Surfaces.
-	 * See OpenUSD Schema: BrepSurfaceNurbAPI
-	 */
-	'surfaceNurbsVertexCountU',
-	'surfaceNurbsVertexCountV',
-	'surfaceNurbsControlVertices',
-	'surfaceNurbsOrderU',
-	'surfaceNurbsOrderV',
-	'surfaceNurbsKnotsU',
-	'surfaceNurbsKnotsV',
-	'surfaceNurbsWeights',
 ] as const;
+
+export type BREPAccessorKey = (typeof BREP_ACCESSOR_KEYS)[number];

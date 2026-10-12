@@ -1,2 +1,2 @@
-export * from './brep-array.js';
-export * from './breps.js';
+export { EXTBREP } from './brep.js';
+export { BREPArray } from './brep-array.js';

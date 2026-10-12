@@ -145,12 +145,18 @@ Use --format=csv or --format=md for alternative display formats.
 	})
 	.action(async ({ args, options, logger }) => {
 		io.setLogger(logger as unknown as Logger);
-		await inspect(
-			await io.readAsJSON(args.input as string),
-			io,
-			logger as unknown as Logger,
-			options.format as TableFormat,
-		);
+		try {
+			await inspect(
+				await io.readAsJSON(args.input as string),
+				io,
+				logger as unknown as Logger,
+				options.format as TableFormat,
+			);
+		} catch (e) {
+			console.error(e);
+			console.trace();
+			throw e;
+		}
 	});
 
 // VALIDATE

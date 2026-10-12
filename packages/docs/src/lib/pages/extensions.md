@@ -52,6 +52,9 @@ as prescribed by the extension itself.
 
 ## Vendor Extensions
 
+- [EXT_brep](/modules/extensions/classes/EXTBREP) *(🧪 experimental)*
+- [EXT_brep_curve_nurbs](/modules/extensions/classes/EXTBREPCurveNURBS) *(🧪 experimental)*
+- [EXT_brep_surface_nurbs](/modules/extensions/classes/EXTBREPSurfaceNURBS) *(🧪 experimental)*
 - [EXT_mesh_features](/modules/extensions/classes/EXTMeshFeatures) *(🧪 experimental)*
 - [EXT_mesh_gpu_instancing](/modules/extensions/classes/EXTMeshGPUInstancing)
 - [EXT_meshopt_compression](/modules/extensions/classes/EXTMeshoptCompression)
