@@ -107,6 +107,7 @@ export class GLTFWriter {
 			accessors: Accessor[],
 			bufferIndex: number,
 			bufferByteOffset: number,
+			bufferByteAlignment: number,
 			bufferViewTarget?: number,
 		): BufferViewResult {
 			const buffers: Uint8Array[] = [];
@@ -118,7 +119,7 @@ export class GLTFWriter {
 				accessorDef.bufferView = json.bufferViews!.length;
 
 				const accessorArray = accessor.getArray()!;
-				const data = BufferUtils.pad(BufferUtils.toView(accessorArray));
+				const data = BufferUtils.pad(BufferUtils.toView(accessorArray), 0, bufferByteAlignment);
 				accessorDef.byteOffset = byteLength;
 				byteLength += data.byteLength;
 				buffers.push(data);
@@ -156,23 +157,29 @@ export class GLTFWriter {
 			accessors: Accessor[],
 			bufferIndex: number,
 			bufferByteOffset: number,
+			bufferByteAlignment: number
 		): BufferViewResult {
 			const vertexCount = accessors[0].getCount();
+			const attributeByteOffsets: number[] = [];
 			let byteStride = 0;
 
 			// Create accessor definitions, determining size and stride of final buffer view.
 			for (const accessor of accessors) {
 				const accessorDef = context.createAccessorDef(accessor);
 				accessorDef.bufferView = json.bufferViews!.length;
-				accessorDef.byteOffset = byteStride;
 
 				const elementSize = accessor.getElementSize();
 				const componentSize = accessor.getComponentSize();
-				byteStride += BufferUtils.padNumber(elementSize * componentSize);
+				byteStride = BufferUtils.padNumber(byteStride, bufferByteAlignment);
+				accessorDef.byteOffset = byteStride;
+				attributeByteOffsets.push(byteStride);
+				byteStride += BufferUtils.padNumber(elementSize * componentSize, bufferByteAlignment);
 
 				context.accessorIndexMap.set(accessor, json.accessors!.length);
 				json.accessors!.push(accessorDef);
 			}
+
+			byteStride = BufferUtils.padNumber(byteStride, bufferByteAlignment);
 
 			// Allocate interleaved buffer view.
 			const byteLength = vertexCount * byteStride;
@@ -181,8 +188,9 @@ export class GLTFWriter {
 
 			// Write interleaved accessor data to the buffer view.
 			for (let i = 0; i < vertexCount; i++) {
-				let vertexByteOffset = 0;
-				for (const accessor of accessors) {
+				for (let k = 0; k < accessors.length; k++) {
+					const accessor = accessors[k];
+					const vertexByteOffset = attributeByteOffsets[k];
 					const elementSize = accessor.getElementSize();
 					const componentSize = accessor.getComponentSize();
 					const componentType = accessor.getComponentType();
@@ -219,7 +227,6 @@ export class GLTFWriter {
 								throw new Error('Unexpected component type: ' + componentType);
 						}
 					}
-					vertexByteOffset += BufferUtils.padNumber(elementSize * componentSize);
 				}
 			}
 
@@ -248,6 +255,7 @@ export class GLTFWriter {
 			accessors: Accessor[],
 			bufferIndex: number,
 			bufferByteOffset: number,
+			bufferByteAlignment: number,
 		): BufferViewResult {
 			const buffers: Uint8Array[] = [];
 			let byteLength = 0;
@@ -336,6 +344,8 @@ export class GLTFWriter {
 			json.bufferViews!.push(indicesBufferViewDef);
 			const indicesBufferViewIndex = json.bufferViews!.length - 1;
 
+			byteLength += BufferUtils._padBuffers(buffers, byteLength, bufferByteAlignment);
+
 			// (4) Write value buffer view.
 
 			const valuesBufferViewDef: GLTF.IBufferView = {
@@ -349,7 +359,7 @@ export class GLTFWriter {
 
 				data.valuesByteOffset = valuesBufferViewDef.byteLength;
 
-				const buffer = BufferUtils.pad(BufferUtils.toView(data.values!));
+				const buffer = BufferUtils.pad(BufferUtils.toView(data.values!), 0, bufferByteAlignment);
 				buffers.push(buffer);
 				byteLength += buffer.byteLength;
 				valuesBufferViewDef.byteLength += buffer.byteLength;
@@ -461,20 +471,21 @@ export class GLTFWriter {
 			const parentToIndex = new Map(Array.from(uniqueParents).map((parent, index) => [parent, index]));
 
 			// Group by usage and (first) parent, including vertex and instance attributes.
-			type AccessorGroup = { usage: string; accessors: Accessor[] };
+			type AccessorGroup = { usage: string; byteAlignment: 4 | 8; accessors: Accessor[] };
 			const accessorGroups: Record<string, AccessorGroup> = {};
 			for (const accessor of accessors) {
 				// Skip if already written by an extension.
 				if (context.accessorIndexMap.has(accessor)) continue;
 
 				const usage = context.getAccessorUsage(accessor);
-				let key = usage;
+				const byteAlignment = BufferUtils._getByteAlignment(accessor);
+				let key = `${usage}:${byteAlignment}`;
 				if (groupByParent.has(usage)) {
 					const parent = context.accessorParents.get(accessor);
 					key += `:${parentToIndex.get(parent)}`;
 				}
 
-				accessorGroups[key] ||= { usage, accessors: [] };
+				accessorGroups[key] ||= { usage, byteAlignment, accessors: [] };
 				accessorGroups[key].accessors.push(accessor);
 			}
 
@@ -484,10 +495,12 @@ export class GLTFWriter {
 			const bufferIndex = json.buffers!.length;
 			let bufferByteLength = 0;
 
-			for (const { usage, accessors: groupAccessors } of Object.values(accessorGroups)) {
+			for (const { usage, byteAlignment, accessors: groupAccessors } of Object.values(accessorGroups)) {
+				bufferByteLength += BufferUtils._padBuffers(buffers, bufferByteLength, byteAlignment);
+
 				if (usage === BufferViewUsage.ARRAY_BUFFER && options.vertexLayout === VertexLayout.INTERLEAVED) {
 					// (1) Interleaved vertex attributes.
-					const result = interleaveAccessors(groupAccessors, bufferIndex, bufferByteLength);
+					const result = interleaveAccessors(groupAccessors, bufferIndex, bufferByteLength, byteAlignment);
 					bufferByteLength += result.byteLength;
 					for (const buffer of result.buffers) {
 						buffers.push(buffer);
@@ -495,9 +508,10 @@ export class GLTFWriter {
 				} else if (usage === BufferViewUsage.ARRAY_BUFFER) {
 					// (2) Non-interleaved vertex attributes.
 					for (const accessor of groupAccessors) {
+						bufferByteLength += BufferUtils._padBuffers(buffers, bufferByteLength, byteAlignment);
 						// We 'interleave' a single accessor because the method pads to
 						// 4-byte boundaries, which concatAccessors() does not.
-						const result = interleaveAccessors([accessor], bufferIndex, bufferByteLength);
+						const result = interleaveAccessors([accessor], bufferIndex, bufferByteLength, byteAlignment);
 						bufferByteLength += result.byteLength;
 						for (const buffer of result.buffers) {
 							buffers.push(buffer);
@@ -505,7 +519,7 @@ export class GLTFWriter {
 					}
 				} else if (usage === BufferViewUsage.SPARSE) {
 					// (3) Sparse accessors.
-					const result = concatSparseAccessors(groupAccessors, bufferIndex, bufferByteLength);
+					const result = concatSparseAccessors(groupAccessors, bufferIndex, bufferByteLength, byteAlignment);
 					bufferByteLength += result.byteLength;
 					for (const buffer of result.buffers) {
 						buffers.push(buffer);
@@ -513,14 +527,14 @@ export class GLTFWriter {
 				} else if (usage === BufferViewUsage.ELEMENT_ARRAY_BUFFER) {
 					// (4) Indices.
 					const target = WriterContext.BufferViewTarget.ELEMENT_ARRAY_BUFFER;
-					const result = concatAccessors(groupAccessors, bufferIndex, bufferByteLength, target);
+					const result = concatAccessors(groupAccessors, bufferIndex, bufferByteLength, byteAlignment, target);
 					bufferByteLength += result.byteLength;
 					for (const buffer of result.buffers) {
 						buffers.push(buffer);
 					}
 				} else {
 					// (5) Other.
-					const result = concatAccessors(groupAccessors, bufferIndex, bufferByteLength);
+					const result = concatAccessors(groupAccessors, bufferIndex, bufferByteLength, byteAlignment);
 					bufferByteLength += result.byteLength;
 					for (const buffer of result.buffers) {
 						buffers.push(buffer);
@@ -536,12 +550,8 @@ export class GLTFWriter {
 					bufferByteLength += context.imageBufferViews[i].byteLength;
 					buffers.push(context.imageBufferViews[i]);
 
-					if (bufferByteLength % 8) {
-						// See: https://github.com/KhronosGroup/glTF/issues/1935
-						const imagePadding = 8 - (bufferByteLength % 8);
-						bufferByteLength += imagePadding;
-						buffers.push(new Uint8Array(imagePadding));
-					}
+					// See: https://github.com/KhronosGroup/glTF/issues/1935
+					bufferByteLength += BufferUtils._padBuffers(buffers, bufferByteLength, 8);
 				}
 			}
 

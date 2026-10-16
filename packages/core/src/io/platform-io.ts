@@ -176,8 +176,13 @@ export abstract class PlatformIO {
 
 		const header = new Uint32Array([0x46546c67, 2, 12]);
 
-		const jsonText = JSON.stringify(json);
-		const jsonChunkData = BufferUtils.pad(BufferUtils.encodeText(jsonText), 0x20);
+		// Pad JSON chunk so BIN chunk begins on 4-byte (or 8-byte, see KHR_accessor_float64)
+		// boundary. GLB 2.0 layout: | Header (12 bytes) | JSON chunk (8 + N bytes) | BIN chunk |
+		const byteAlignment = is64Bit(doc) ? 8 : 4;
+		const jsonBytes = BufferUtils.encodeText(JSON.stringify(json));
+		const jsonByteLength = BufferUtils.padNumber(20 + jsonBytes.byteLength, byteAlignment) - 20;
+		const jsonChunkData = new Uint8Array(jsonByteLength).fill(0x20, -byteAlignment);
+		jsonChunkData.set(jsonBytes);
 		const jsonChunkHeader = BufferUtils.toView(new Uint32Array([jsonChunkData.byteLength, 0x4e4f534a]));
 		const jsonChunk = BufferUtils.concat([jsonChunkHeader, jsonChunkData]);
 		header[header.length - 1] += jsonChunk.byteLength;
@@ -332,4 +337,11 @@ function isGLB(view: Uint8Array): boolean {
 	if (view.byteLength < 3 * Uint32Array.BYTES_PER_ELEMENT) return false;
 	const header = new Uint32Array(view.buffer, view.byteOffset, 3);
 	return header[0] === 0x46546c67 && header[1] === 2;
+}
+
+function is64Bit(document: Document): boolean {
+	return document
+		.getRoot()
+		.listAccessors()
+		.some((accessor) => BufferUtils._getByteAlignment(accessor) === 8);
 }

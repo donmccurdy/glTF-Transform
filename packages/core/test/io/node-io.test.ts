@@ -181,7 +181,7 @@ const describeFn = () => {
 		const dstPath = resolve(dstDir, 'MissingImage.gltf');
 		await mkdir(dstDir, { recursive: true });
 
-		writeFile(
+		await writeFile(
 			dstPath,
 			JSON.stringify({
 				asset: { version: '2.0' },
