@@ -48,8 +48,8 @@ export const BREP_ACCESSOR_KEYS = [
 	 */
 	'edgeuseEdgeIndex',
 	'edgeuseOrientationType',
-	'edgeuseNextRadialEUIndex',
-	'edgeuseThisRadialEntryType',
+	'edgeuseNextRadialEdgeuseIndex',
+	'edgeuseRadialEntryType',
 
 	/**
 	 * Edges.
