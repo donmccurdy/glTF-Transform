@@ -6,10 +6,10 @@ import {
 	type ReaderContext,
 	type WriterContext,
 } from '@gltf-transform/core';
-import { EXT_BREP, EXT_BREP_SURFACE_NURBS } from '../constants.js';
-import type { BREPRootDef } from '../ext-brep/brep.js';
-import type { BREPArray } from '../ext-brep/brep-array.js';
-import { BREP_ATTRIBUTE } from '../ext-brep/constants.js';
+import { KHR_BREP, KHR_BREP_SURFACE_NURBS } from '../constants.js';
+import type { BREPRootDef } from '../khr-brep/brep.js';
+import type { BREPArray } from '../khr-brep/brep-array.js';
+import { BREP_ATTRIBUTE } from '../khr-brep/constants.js';
 import { BREP_SURFACE_NURBS_ACCESSOR_KEYS, type BREPSurfaceNURBSAccessorKey } from './constants.js';
 import { SurfaceNURBS } from './surface-nurbs.js';
 
@@ -21,9 +21,9 @@ interface BREPSurfaceNURBSDef extends GLTF.IProperty, Record<BREPSurfaceNURBSAcc
  * Properties:
  * - {@link SurfaceNURBS}
  */
-export class EXTBREPSurfaceNURBS extends Extension {
-	public static readonly EXTENSION_NAME: typeof EXT_BREP_SURFACE_NURBS = EXT_BREP_SURFACE_NURBS;
-	public readonly extensionName: typeof EXT_BREP_SURFACE_NURBS = EXT_BREP_SURFACE_NURBS;
+export class KHRBREPSurfaceNURBS extends Extension {
+	public static readonly EXTENSION_NAME: typeof KHR_BREP_SURFACE_NURBS = KHR_BREP_SURFACE_NURBS;
+	public readonly extensionName: typeof KHR_BREP_SURFACE_NURBS = KHR_BREP_SURFACE_NURBS;
 	/** @hidden */
 	public readonly prewriteTypes: PropertyType[] = [PropertyType.ACCESSOR];
 
@@ -35,20 +35,20 @@ export class EXTBREPSurfaceNURBS extends Extension {
 	public read(context: ReaderContext): this {
 		const jsonDoc = context.jsonDoc;
 
-		const brepRootDef = jsonDoc.json.extensions?.[EXT_BREP] as BREPRootDef;
+		const brepRootDef = jsonDoc.json.extensions?.[KHR_BREP] as BREPRootDef;
 		if (!brepRootDef) return this;
 
 		const brepExtension = this.document
 			.getRoot()
 			.listExtensionsUsed()
-			.find((ext) => ext.extensionName === EXT_BREP)!;
+			.find((ext) => ext.extensionName === KHR_BREP)!;
 		const brepArrays = brepExtension.listProperties() as BREPArray[];
 
 		for (let brepArrayIndex = 0; brepArrayIndex < brepRootDef.brepArrays.length; brepArrayIndex++) {
 			const brepArray = brepArrays[brepArrayIndex];
 			const brepArrayDef = brepRootDef.brepArrays[brepArrayIndex];
 
-			const brepSurfaceNURBSDef = brepArrayDef.extensions?.[EXT_BREP_SURFACE_NURBS] as
+			const brepSurfaceNURBSDef = brepArrayDef.extensions?.[KHR_BREP_SURFACE_NURBS] as
 				| BREPSurfaceNURBSDef
 				| undefined;
 			if (!brepSurfaceNURBSDef) continue;
@@ -60,7 +60,7 @@ export class EXTBREPSurfaceNURBS extends Extension {
 				surface.setAccessor(key, context.accessors[accessorIndex]);
 			}
 
-			brepArray.setExtension(EXT_BREP_SURFACE_NURBS, surface);
+			brepArray.setExtension(KHR_BREP_SURFACE_NURBS, surface);
 		}
 
 		return this;
@@ -89,21 +89,21 @@ export class EXTBREPSurfaceNURBS extends Extension {
 	public write(context: WriterContext): this {
 		const jsonDoc = context.jsonDoc;
 
-		const brepRootDef = jsonDoc.json.extensions?.[EXT_BREP] as BREPRootDef;
+		const brepRootDef = jsonDoc.json.extensions?.[KHR_BREP] as BREPRootDef;
 		if (!brepRootDef) return this;
 
 		const brepExtension = this.document
 			.getRoot()
 			.listExtensionsUsed()
-			.find((ext) => ext.extensionName === EXT_BREP)!;
+			.find((ext) => ext.extensionName === KHR_BREP)!;
 
-		const { brepArrayIndexMap } = context.extensionData[EXT_BREP] as { brepArrayIndexMap: Map<BREPArray, number> };
+		const { brepArrayIndexMap } = context.extensionData[KHR_BREP] as { brepArrayIndexMap: Map<BREPArray, number> };
 
 		for (const brepArray of brepExtension.listProperties() as BREPArray[]) {
 			const brepArrayIndex = brepArrayIndexMap.get(brepArray)!;
 			const brepArrayDef = brepRootDef.brepArrays[brepArrayIndex]!;
 
-			const surface = brepArray.getExtension<SurfaceNURBS>(EXT_BREP_SURFACE_NURBS);
+			const surface = brepArray.getExtension<SurfaceNURBS>(KHR_BREP_SURFACE_NURBS);
 			if (!surface) continue;
 
 			const surfaceDef = {} as Partial<BREPSurfaceNURBSDef>;
@@ -115,7 +115,7 @@ export class EXTBREPSurfaceNURBS extends Extension {
 			}
 
 			brepArrayDef.extensions ||= {};
-			brepArrayDef.extensions[EXT_BREP_SURFACE_NURBS] = surfaceDef;
+			brepArrayDef.extensions[KHR_BREP_SURFACE_NURBS] = surfaceDef;
 		}
 
 		return this;

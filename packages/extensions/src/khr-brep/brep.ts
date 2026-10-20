@@ -6,7 +6,7 @@ import {
 	type ReaderContext,
 	type WriterContext,
 } from '@gltf-transform/core';
-import { EXT_BREP } from '../constants.js';
+import { KHR_BREP } from '../constants.js';
 import { BREPArray } from './brep-array.js';
 import { BREP_ACCESSOR_KEYS, BREP_ATTRIBUTE, type BREPAccessorKey } from './constants.js';
 
@@ -26,9 +26,9 @@ export interface BREPArrayDef extends GLTF.IProperty, Record<BREPAccessorKey, nu
  * Properties:
  * - {@link BREPArray}
  */
-export class EXTBREP extends Extension {
-	public static readonly EXTENSION_NAME: typeof EXT_BREP = EXT_BREP;
-	public readonly extensionName: typeof EXT_BREP = EXT_BREP;
+export class KHRBREP extends Extension {
+	public static readonly EXTENSION_NAME: typeof KHR_BREP = KHR_BREP;
+	public readonly extensionName: typeof KHR_BREP = KHR_BREP;
 	/** @hidden */
 	public readonly prewriteTypes: PropertyType[] = [PropertyType.ACCESSOR, PropertyType.MESH];
 
@@ -40,11 +40,11 @@ export class EXTBREP extends Extension {
 	public read(context: ReaderContext): this {
 		const jsonDoc = context.jsonDoc;
 
-		if (!jsonDoc.json.extensions?.[EXT_BREP]) {
+		if (!jsonDoc.json.extensions?.[KHR_BREP]) {
 			return this;
 		}
 
-		const brepRootDef = jsonDoc.json.extensions![EXT_BREP] as BREPRootDef;
+		const brepRootDef = jsonDoc.json.extensions![KHR_BREP] as BREPRootDef;
 		const brepArrays: BREPArray[] = [];
 
 		for (const brepArrayDef of brepRootDef.brepArrays) {
@@ -61,13 +61,13 @@ export class EXTBREP extends Extension {
 
 		const nodeDefs = jsonDoc.json.nodes || [];
 		nodeDefs.forEach((nodeDef, nodeIndex) => {
-			if (!nodeDef.extensions?.[EXT_BREP]) return;
+			if (!nodeDef.extensions?.[KHR_BREP]) return;
 
-			const brepNodeDef = nodeDef.extensions[EXT_BREP] as BREPNodeDef;
+			const brepNodeDef = nodeDef.extensions[KHR_BREP] as BREPNodeDef;
 			const brepArray = brepArrays[brepNodeDef.brepArray];
 			const node = context.nodes[nodeIndex];
 
-			node.setExtension(EXT_BREP, brepArray);
+			node.setExtension(KHR_BREP, brepArray);
 		});
 
 		return this;
@@ -122,27 +122,27 @@ export class EXTBREP extends Extension {
 		const jsonDoc = context.jsonDoc;
 		if (brepArrayDefs.length > 0) {
 			jsonDoc.json.extensions ||= {};
-			jsonDoc.json.extensions[EXT_BREP] = { brepArrays: brepArrayDefs } satisfies BREPRootDef;
+			jsonDoc.json.extensions[KHR_BREP] = { brepArrays: brepArrayDefs } satisfies BREPRootDef;
 		}
 
-		context.extensionData[EXT_BREP] = { brepArrayIndexMap };
+		context.extensionData[KHR_BREP] = { brepArrayIndexMap };
 	}
 
 	/** @hidden */
 	public write(context: WriterContext): this {
 		const jsonDoc = context.jsonDoc;
 
-		const { brepArrayIndexMap } = context.extensionData[EXT_BREP] as { brepArrayIndexMap: Map<BREPArray, number> };
+		const { brepArrayIndexMap } = context.extensionData[KHR_BREP] as { brepArrayIndexMap: Map<BREPArray, number> };
 
 		for (const node of this.document.getRoot().listNodes()) {
-			const brepArray = node.getExtension<BREPArray>(EXT_BREP);
+			const brepArray = node.getExtension<BREPArray>(KHR_BREP);
 			if (!brepArray) continue;
 
 			const nodeIndex = context.nodeIndexMap.get(node)!;
 			const nodeDef = jsonDoc.json.nodes![nodeIndex];
 
 			nodeDef.extensions ||= {};
-			nodeDef.extensions[EXT_BREP] = { brepArray: brepArrayIndexMap.get(brepArray)! } satisfies BREPNodeDef;
+			nodeDef.extensions[KHR_BREP] = { brepArray: brepArrayIndexMap.get(brepArray)! } satisfies BREPNodeDef;
 		}
 
 		return this;

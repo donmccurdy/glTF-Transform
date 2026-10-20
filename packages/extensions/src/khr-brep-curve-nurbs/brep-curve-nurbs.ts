@@ -6,10 +6,10 @@ import {
 	type ReaderContext,
 	type WriterContext,
 } from '@gltf-transform/core';
-import { EXT_BREP, EXT_BREP_CURVE_NURBS } from '../constants.js';
-import type { BREPRootDef } from '../ext-brep/brep.js';
-import type { BREPArray } from '../ext-brep/brep-array.js';
-import { BREP_ATTRIBUTE } from '../ext-brep/constants.js';
+import { KHR_BREP, KHR_BREP_CURVE_NURBS } from '../constants.js';
+import type { BREPRootDef } from '../khr-brep/brep.js';
+import type { BREPArray } from '../khr-brep/brep-array.js';
+import { BREP_ATTRIBUTE } from '../khr-brep/constants.js';
 import { BREP_CURVE_NURBS_ACCESSOR_KEYS, type BREPCurveNURBSAccessorKey } from './constants.js';
 import { CurveNURBS } from './curve-nurbs.js';
 
@@ -21,9 +21,9 @@ interface BREPCurveNURBSDef extends GLTF.IProperty, Record<BREPCurveNURBSAccesso
  * Properties:
  * - {@link CurveNURBS}
  */
-export class EXTBREPCurveNURBS extends Extension {
-	public static readonly EXTENSION_NAME: typeof EXT_BREP_CURVE_NURBS = EXT_BREP_CURVE_NURBS;
-	public readonly extensionName: typeof EXT_BREP_CURVE_NURBS = EXT_BREP_CURVE_NURBS;
+export class KHRBREPCurveNURBS extends Extension {
+	public static readonly EXTENSION_NAME: typeof KHR_BREP_CURVE_NURBS = KHR_BREP_CURVE_NURBS;
+	public readonly extensionName: typeof KHR_BREP_CURVE_NURBS = KHR_BREP_CURVE_NURBS;
 	/** @hidden */
 	public readonly prewriteTypes: PropertyType[] = [PropertyType.ACCESSOR];
 
@@ -35,20 +35,20 @@ export class EXTBREPCurveNURBS extends Extension {
 	public read(context: ReaderContext): this {
 		const jsonDoc = context.jsonDoc;
 
-		const brepRootDef = jsonDoc.json.extensions?.[EXT_BREP] as BREPRootDef;
+		const brepRootDef = jsonDoc.json.extensions?.[KHR_BREP] as BREPRootDef;
 		if (!brepRootDef) return this;
 
 		const brepExtension = this.document
 			.getRoot()
 			.listExtensionsUsed()
-			.find((ext) => ext.extensionName === EXT_BREP)!;
+			.find((ext) => ext.extensionName === KHR_BREP)!;
 		const brepArrays = brepExtension.listProperties() as BREPArray[];
 
 		for (let brepArrayIndex = 0; brepArrayIndex < brepRootDef.brepArrays.length; brepArrayIndex++) {
 			const brepArray = brepArrays[brepArrayIndex];
 			const brepArrayDef = brepRootDef.brepArrays[brepArrayIndex];
 
-			const brepCurveNURBSDef = brepArrayDef.extensions?.[EXT_BREP_CURVE_NURBS] as BREPCurveNURBSDef | undefined;
+			const brepCurveNURBSDef = brepArrayDef.extensions?.[KHR_BREP_CURVE_NURBS] as BREPCurveNURBSDef | undefined;
 			if (!brepCurveNURBSDef) continue;
 
 			const curve = this.createCurveNURBS();
@@ -58,7 +58,7 @@ export class EXTBREPCurveNURBS extends Extension {
 				curve.setAccessor(key, context.accessors[accessorIndex]);
 			}
 
-			brepArray.setExtension(EXT_BREP_CURVE_NURBS, curve);
+			brepArray.setExtension(KHR_BREP_CURVE_NURBS, curve);
 		}
 
 		return this;
@@ -87,21 +87,21 @@ export class EXTBREPCurveNURBS extends Extension {
 	public write(context: WriterContext): this {
 		const jsonDoc = context.jsonDoc;
 
-		const brepRootDef = jsonDoc.json.extensions?.[EXT_BREP] as BREPRootDef;
+		const brepRootDef = jsonDoc.json.extensions?.[KHR_BREP] as BREPRootDef;
 		if (!brepRootDef) return this;
 
 		const brepExtension = this.document
 			.getRoot()
 			.listExtensionsUsed()
-			.find((ext) => ext.extensionName === EXT_BREP)!;
+			.find((ext) => ext.extensionName === KHR_BREP)!;
 
-		const { brepArrayIndexMap } = context.extensionData[EXT_BREP] as { brepArrayIndexMap: Map<BREPArray, number> };
+		const { brepArrayIndexMap } = context.extensionData[KHR_BREP] as { brepArrayIndexMap: Map<BREPArray, number> };
 
 		for (const brepArray of brepExtension.listProperties() as BREPArray[]) {
 			const brepArrayIndex = brepArrayIndexMap.get(brepArray)!;
 			const brepArrayDef = brepRootDef.brepArrays[brepArrayIndex]!;
 
-			const curve = brepArray.getExtension<CurveNURBS>(EXT_BREP_CURVE_NURBS);
+			const curve = brepArray.getExtension<CurveNURBS>(KHR_BREP_CURVE_NURBS);
 			if (!curve) continue;
 
 			const curveDef = {} as Partial<BREPCurveNURBSDef>;
@@ -113,7 +113,7 @@ export class EXTBREPCurveNURBS extends Extension {
 			}
 
 			brepArrayDef.extensions ||= {};
-			brepArrayDef.extensions[EXT_BREP_CURVE_NURBS] = curveDef;
+			brepArrayDef.extensions[KHR_BREP_CURVE_NURBS] = curveDef;
 		}
 
 		return this;

@@ -1,7 +1,7 @@
 import { type Accessor, ExtensionProperty, type IExtensibleProperty, type Nullable } from '@gltf-transform/core';
 import type { RefKeys } from 'property-graph';
-import { EXT_BREP_CURVE_NURBS } from '../constants.js';
-import { BREP_ATTRIBUTE } from '../ext-brep/constants.js';
+import { KHR_BREP_CURVE_NURBS } from '../constants.js';
+import { BREP_ATTRIBUTE } from '../khr-brep/constants.js';
 import { BREP_CURVE_NURBS_ACCESSOR_KEYS, type BREPCurveNURBSAccessorKey } from './constants.js';
 
 type ICurveNURBS = IExtensibleProperty & Record<BREPCurveNURBSAccessorKey, Accessor>;
@@ -9,16 +9,16 @@ type ICurveNURBS = IExtensibleProperty & Record<BREPCurveNURBSAccessorKey, Acces
 /**
  * TODO.
  *
- * See {@link EXTBREPCurveNURBS}.
+ * See {@link KHRBREPCurveNURBS}.
  */
 export class CurveNURBS extends ExtensionProperty<ICurveNURBS> {
-	public static EXTENSION_NAME: typeof EXT_BREP_CURVE_NURBS = EXT_BREP_CURVE_NURBS;
-	public declare extensionName: typeof EXT_BREP_CURVE_NURBS;
+	public static EXTENSION_NAME: typeof KHR_BREP_CURVE_NURBS = KHR_BREP_CURVE_NURBS;
+	public declare extensionName: typeof KHR_BREP_CURVE_NURBS;
 	public declare propertyType: 'CurveNURBS';
 	public declare parentTypes: ['BREPArray'];
 
 	protected init(): void {
-		this.extensionName = EXT_BREP_CURVE_NURBS;
+		this.extensionName = KHR_BREP_CURVE_NURBS;
 		this.propertyType = 'CurveNURBS';
 		this.parentTypes = ['BREPArray'];
 	}

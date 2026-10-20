@@ -1,7 +1,4 @@
 import type { Extension } from '@gltf-transform/core';
-import { EXTBREP } from './ext-brep/index.js';
-import { EXTBREPCurveNURBS } from './ext-brep-curve-nurbs/index.js';
-import { EXTBREPSurfaceNURBS } from './ext-brep-surface-nurbs/index.js';
 import { EXTMeshFeatures } from './ext-mesh-features/index.js';
 import { EXTMeshGPUInstancing } from './ext-mesh-gpu-instancing/index.js';
 import { EXTMeshoptCompression } from './ext-meshopt-compression/index.js';
@@ -10,6 +7,9 @@ import { EXTTextureAVIF } from './ext-texture-avif/index.js';
 import { EXTTextureWebP } from './ext-texture-webp/index.js';
 import { KHRAccessorFloat16 } from './khr-accessor-float16/index.js';
 import { KHRAccessorFloat64 } from './khr-accessor-float64/index.js';
+import { KHRBREP } from './khr-brep/index.js';
+import { KHRBREPCurveNURBS } from './khr-brep-curve-nurbs/index.js';
+import { KHRBREPSurfaceNURBS } from './khr-brep-surface-nurbs/index.js';
 import { KHRDracoMeshCompression } from './khr-draco-mesh-compression/index.js';
 import { KHRLightsPunctual } from './khr-lights-punctual/index.js';
 import { KHRMaterialsAnisotropy } from './khr-materials-anisotropy/index.js';
@@ -36,6 +36,9 @@ import { KHRXMP } from './khr-xmp-json-ld/index.js';
 export const KHRONOS_EXTENSIONS: (typeof Extension)[] = [
 	KHRAccessorFloat16,
 	KHRAccessorFloat64,
+	KHRBREP,
+	KHRBREPCurveNURBS,
+	KHRBREPSurfaceNURBS,
 	KHRDracoMeshCompression,
 	KHRLightsPunctual,
 	KHRMaterialsAnisotropy,
@@ -61,9 +64,6 @@ export const KHRONOS_EXTENSIONS: (typeof Extension)[] = [
 ];
 
 export const ALL_EXTENSIONS: (typeof Extension)[] = [
-	EXTBREP,
-	EXTBREPCurveNURBS,
-	EXTBREPSurfaceNURBS,
 	EXTMeshGPUInstancing,
 	EXTMeshFeatures,
 	EXTMeshoptCompression,
@@ -73,9 +73,6 @@ export const ALL_EXTENSIONS: (typeof Extension)[] = [
 	...KHRONOS_EXTENSIONS,
 ];
 
-export * from './ext-brep/index.js';
-export * from './ext-brep-curve-nurbs/index.js';
-export * from './ext-brep-surface-nurbs/index.js';
 export * from './ext-mesh-features/index.js';
 export * from './ext-mesh-gpu-instancing/index.js';
 export * from './ext-mesh-gpu-instancing/index.js';
@@ -85,6 +82,9 @@ export * from './ext-texture-avif/index.js';
 export * from './ext-texture-webp/index.js';
 export * from './khr-accessor-float16/index.js';
 export * from './khr-accessor-float64/index.js';
+export * from './khr-brep/index.js';
+export * from './khr-brep-curve-nurbs/index.js';
+export * from './khr-brep-surface-nurbs/index.js';
 export * from './khr-draco-mesh-compression/index.js';
 export * from './khr-lights-punctual/index.js';
 export * from './khr-materials-anisotropy/index.js';
