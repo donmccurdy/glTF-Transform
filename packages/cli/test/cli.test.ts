@@ -2,6 +2,7 @@ import { deepEqual, ok, strictEqual } from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, test } from 'node:test';
+import { stripVTControlCharacters } from 'node:util';
 import { mockConsoleLog, program, programReady } from '@gltf-transform/cli';
 import { Document, FileUtils, NodeIO } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
@@ -93,7 +94,8 @@ describe('cli::cli', () => {
 	});
 
 	test('inspect', async () => {
-		mockConsoleLog(() => {});
+		const output: string[] = [];
+		mockConsoleLog((...args) => output.push(args.join(' ')));
 
 		await programReady;
 		const io = new NodeIO();
@@ -103,11 +105,27 @@ describe('cli::cli', () => {
 		document.createBuffer();
 		document.createAccessor().setArray(new Uint8Array([1, 2, 3]));
 		document.createMesh('MyMesh');
-		document.createMaterial('MyMaterial').setBaseColorFactor([1, 0, 0, 1]);
+		const texture = document
+			.createTexture('MyTexture')
+			.setMimeType('image/png')
+			.setImage(
+				new Uint8Array([
+					0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a, 0x00, 0x00, 0x00, 0x0d, 0x49, 0x48, 0x44, 0x52,
+					0x00, 0x00, 0x00, 0x04, 0x00, 0x00, 0x00, 0x04, 0x08, 0x06, 0x00, 0x00, 0x00,
+				]),
+			);
+		document.createMaterial('MyMaterial').setBaseColorFactor([1, 0, 0, 1]).setBaseColorTexture(texture);
 		document.createScene('MyScene').addChild(document.createNode('MyNode'));
 		document.createAnimation();
 		await io.write(input, document);
 		await runSilent(async () => program.exec(['inspect', input], { silent: true }));
+
+		const text = stripVTControlCharacters(output.join('\n'));
+		ok(text.includes('renderVertexCount¹'), 'scenes renderVertexCount footnote marker');
+		ok(text.includes('uploadVertexCount²'), 'scenes uploadVertexCount footnote marker');
+		ok(text.includes('uploadNaiveVertexCount³'), 'scenes uploadNaiveVertexCount footnote marker');
+		ok(text.includes('size⁴'), 'meshes size footnote marker');
+		ok(text.includes('gpuSize⁵'), 'textures gpuSize footnote marker');
 	});
 
 	test('merge', async () => {

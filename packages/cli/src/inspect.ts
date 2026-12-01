@@ -133,8 +133,8 @@ function getFootnotes(type: string, header: string[]): string[] {
 	if (type === 'scenes') {
 		for (let i = 0; i < header.length; i++) {
 			if (header[i] === 'renderVertexCount') header[i] += '¹';
-			if (header[i] === 'gpuVertexCount') header[i] += '²';
-			if (header[i] === 'gpuNaiveVertexCount') header[i] += '³';
+			if (header[i] === 'uploadVertexCount') header[i] += '²';
+			if (header[i] === 'uploadNaiveVertexCount') header[i] += '³';
 		}
 		footnotes.push(
 			'¹ Expected number of vertices processed by the vertex shader for one render\n' +
@@ -152,7 +152,7 @@ function getFootnotes(type: string, header: string[]): string[] {
 	}
 	if (type === 'meshes') {
 		for (let i = 0; i < header.length; i++) {
-			if (header[i] === 'size') header[i] += '¹';
+			if (header[i] === 'size') header[i] += '⁴';
 		}
 		footnotes.push(
 			'⁴ size estimates GPU memory required by a mesh, in isolation. If accessors are\n' +
