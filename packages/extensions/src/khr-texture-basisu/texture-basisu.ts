@@ -100,7 +100,7 @@ class KTX2ImageUtils implements ImageUtilsFormat {
 					const levelWidth = Math.max(1, Math.floor(container.pixelWidth / Math.pow(2, i)));
 					const levelHeight = Math.max(1, Math.floor(container.pixelHeight / Math.pow(2, i)));
 					const blockSize = hasAlpha ? 16 : 8;
-					uncompressedBytes += (levelWidth / 4) * (levelHeight / 4) * blockSize;
+					uncompressedBytes += Math.ceil(levelWidth / 4) * Math.ceil(levelHeight / 4) * blockSize;
 				}
 			}
 		} else {

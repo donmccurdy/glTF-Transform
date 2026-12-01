@@ -4,6 +4,13 @@ import path from 'node:path';
 import { describe, test } from 'node:test';
 import { Document, type GLTF, ImageUtils, type JSONDocument, NodeIO } from '@gltf-transform/core';
 import { KHRTextureBasisu } from '@gltf-transform/extensions';
+import {
+	createDefaultContainer,
+	KHR_DF_MODEL_ETC1S,
+	KHR_SUPERCOMPRESSION_BASISLZ,
+	VK_FORMAT_UNDEFINED,
+	write as writeKTX,
+} from 'ktx-parse';
 
 const WRITER_OPTIONS = { basename: 'extensionTest' };
 
@@ -59,7 +66,53 @@ describe('extensions::KHRTextureBasisu', () => {
 
 		deepEqual(ImageUtils.getSize(ktx2, 'image/ktx2'), [40, 40], 'size');
 		strictEqual(ImageUtils.getChannels(ktx2, 'image/ktx2'), 3, 'channels');
-		strictEqual(ImageUtils.getVRAMByteLength(ktx2, 'image/ktx2'), 1065, 'gpuSize');
+		strictEqual(ImageUtils.getVRAMByteLength(ktx2, 'image/ktx2'), 1120, 'gpuSize');
+	});
+
+	test('image-utils | etc1s block rounding', () => {
+		const makeETC1S = (width: number, height: number, levels: number, alpha: boolean): Uint8Array => {
+			const container = createDefaultContainer();
+			container.vkFormat = VK_FORMAT_UNDEFINED;
+			container.pixelWidth = width;
+			container.pixelHeight = height;
+			container.levelCount = levels;
+			container.supercompressionScheme = KHR_SUPERCOMPRESSION_BASISLZ;
+			container.dataFormatDescriptor[0].colorModel = KHR_DF_MODEL_ETC1S;
+			container.dataFormatDescriptor[0].samples = [
+				{
+					bitOffset: 0,
+					bitLength: 63,
+					channelType: 0,
+					samplePosition: [0, 0, 0, 0],
+					sampleLower: 0,
+					sampleUpper: 4294967295,
+				},
+			];
+			if (alpha) {
+				container.dataFormatDescriptor[0].samples.push({
+					bitOffset: 64,
+					bitLength: 63,
+					channelType: 15,
+					samplePosition: [0, 0, 0, 0],
+					sampleLower: 0,
+					sampleUpper: 4294967295,
+				});
+			}
+			container.levels = Array.from({ length: levels }, () => ({
+				levelData: new Uint8Array(8),
+				uncompressedByteLength: 0,
+			}));
+			return writeKTX(container);
+		};
+
+		// 16x16 with full mip chain (16, 8, 4, 2, 1) -> 16 + 4 + 1 + 1 + 1 = 23 4x4 blocks.
+		const rgb = makeETC1S(16, 16, 5, false);
+		strictEqual(ImageUtils.getChannels(rgb, 'image/ktx2'), 3, 'rgb channels');
+		strictEqual(ImageUtils.getVRAMByteLength(rgb, 'image/ktx2'), 23 * 8, 'rgb gpuSize');
+
+		const rgba = makeETC1S(16, 16, 5, true);
+		strictEqual(ImageUtils.getChannels(rgba, 'image/ktx2'), 4, 'rgba channels');
+		strictEqual(ImageUtils.getVRAMByteLength(rgba, 'image/ktx2'), 23 * 16, 'rgba gpuSize');
 	});
 
 	test('image-utils | uastc', () => {
