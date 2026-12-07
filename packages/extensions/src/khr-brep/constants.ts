@@ -27,7 +27,7 @@ export const BREP_ACCESSOR_KEYS = [
 	 * Faceuses.
 	 */
 	'faceuseFaceIndex',
-	'faceuseOrientationType',
+	'faceuseOrientation',
 
 	/**
 	 * Faces.
@@ -47,7 +47,7 @@ export const BREP_ACCESSOR_KEYS = [
 	 * Edgeuses.
 	 */
 	'edgeuseEdgeIndex',
-	'edgeuseOrientationType',
+	'edgeuseOrientation',
 	'edgeuseNextRadialEdgeuseIndex',
 	'edgeuseRadialEntryType',
 
