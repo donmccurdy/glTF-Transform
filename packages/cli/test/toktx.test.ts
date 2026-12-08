@@ -1,4 +1,4 @@
-import { strictEqual } from 'node:assert/strict';
+import { rejects, strictEqual } from 'node:assert/strict';
 import type { ChildProcess } from 'node:child_process';
 import fs from 'node:fs/promises';
 import { describe, test } from 'node:test';
@@ -54,9 +54,20 @@ describe('cli::toktx', () => {
 			'channels → RG',
 		);
 	});
+	for (const mode of [Mode.ETC1S, Mode.UASTC]) {
+		test(`rejects when ktx create fails in ${mode} mode`, async () => {
+			const image = await createImage([4, 4]);
+			await rejects(getParams({ mode }, image, 0, 1), /KTX compression failed/);
+		});
+	}
 });
 
-async function getParams(options: Record<string, unknown>, image: Uint8Array, channels = 0): Promise<string> {
+async function getParams(
+	options: Record<string, unknown>,
+	image: Uint8Array,
+	channels = 0,
+	status = 0,
+): Promise<string> {
 	const document = new Document().setLogger(logger);
 	const tex = document.createTexture().setImage(image).setMimeType('image/png');
 
@@ -81,7 +92,7 @@ async function getParams(options: Record<string, unknown>, image: Uint8Array, ch
 		// Mock `ktx` compression.
 		actualParams = params;
 		await fs.writeFile(params[params.length - 1], new Uint8Array(8));
-		return { status: 0, stdout: '', stderr: '' } as unknown as ChildProcess;
+		return { status, stdout: '', stderr: status ? 'ktx create failed' : '' } as unknown as ChildProcess;
 	});
 	// biome-ignore lint/suspicious/noExplicitAny: TODO
 	mockWaitExit(async (process: any) => {

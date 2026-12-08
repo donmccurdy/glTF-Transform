@@ -184,6 +184,7 @@ export const toktx = function (options: ETC1SOptions | UASTCOptions): Transform 
 
 		const textures = doc.getRoot().listTextures();
 		const numTextures = textures.length;
+		let failedTextures = 0;
 
 		await pLimit(textures, options.jobs!, async (texture, textureIndex) => {
 			const slots = listTextureSlots(texture);
@@ -280,6 +281,7 @@ export const toktx = function (options: ETC1SOptions | UASTCOptions): Transform 
 			const [status, _stdout, stderr] = await waitExit(spawn('ktx', params as string[]));
 
 			if (status !== 0) {
+				failedTextures++;
 				logger.error(`${prefix}: Failed → \n\n${stderr.toString()}`);
 			} else {
 				// PACK: Replace image data in the glTF asset.
@@ -316,6 +318,10 @@ export const toktx = function (options: ETC1SOptions | UASTCOptions): Transform 
 
 		if (!usesKTX2) {
 			basisuExtension.dispose();
+		}
+
+		if (failedTextures > 0) {
+			throw new Error(`KTX compression failed for ${failedTextures} texture(s).`);
 		}
 	});
 };
