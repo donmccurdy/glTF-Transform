@@ -1,6 +1,8 @@
 import { rejects, strictEqual } from 'node:assert/strict';
 import type { ChildProcess } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import fs from 'node:fs/promises';
+import { dirname } from 'node:path';
 import { describe, test } from 'node:test';
 import { Mode, mockCommandExists, mockSpawn, mockWaitExit, toktx } from '@gltf-transform/cli';
 import { Document, TextureChannel, type vec2 } from '@gltf-transform/core';
@@ -60,6 +62,50 @@ describe('cli::toktx', () => {
 			await rejects(getParams({ mode }, image, 0, 1), /KTX compression failed/);
 		});
 	}
+	test('waits for all jobs and cleans up before rejecting a mixed batch', async () => {
+		const document = new Document().setLogger(logger);
+		for (let i = 0; i < 5; i++) {
+			document
+				.createTexture()
+				.setImage(await createImage([4, 4]))
+				.setMimeType('image/png');
+		}
+
+		let batchDir = '';
+		let inFlight = 0;
+		let maxInFlight = 0;
+		let finished = 0;
+		mockSpawn(async (_, params: string[]): Promise<ChildProcess> => {
+			if (params.join() === '--version') {
+				return { status: 0, stdout: 'v4.0.0', stderr: '' } as unknown as ChildProcess;
+			}
+			const dstPath = params[params.length - 1];
+			const index = Number(dstPath.match(/_(\d+)\.ktx2$/)![1]);
+			batchDir = dirname(dstPath);
+			maxInFlight = Math.max(maxInFlight, ++inFlight);
+			// Make the first (successful) job finish last.
+			await new Promise((resolve) => setTimeout(resolve, index === 0 ? 30 : 5));
+			inFlight--;
+			finished++;
+			const status = index % 2 ? 1 : 0;
+			if (!status) await fs.writeFile(dstPath, new Uint8Array(8));
+			return { status, stdout: '', stderr: status ? 'ktx create failed' : '' } as unknown as ChildProcess;
+		});
+		// biome-ignore lint/suspicious/noExplicitAny: TODO
+		mockWaitExit(async (process: any) => {
+			const { status, stdout, stderr } = await process;
+			return [status, stdout, stderr];
+		});
+		mockCommandExists(() => Promise.resolve(true));
+
+		await rejects(
+			document.transform(toktx({ mode: Mode.ETC1S, jobs: 2, cleanup: true })),
+			/KTX compression failed for 2 texture\(s\)/,
+		);
+		strictEqual(finished, 5, 'all jobs finished');
+		strictEqual(maxInFlight, 2, 'respects jobs limit');
+		strictEqual(existsSync(batchDir), false, 'temp directory removed');
+	});
 });
 
 async function getParams(
