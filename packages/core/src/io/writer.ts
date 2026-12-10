@@ -174,24 +174,16 @@ export class GLTFWriter {
 				json.accessors!.push(accessorDef);
 			}
 
-			const byteLength = vertexCount * byteStride;
-
-			// A single accessor whose elements need no padding (VertexLayout.SEPARATE: VEC3 float32,
-			// VEC2 float32, VEC4 uint8, ...) already holds the bytes of its buffer view. Copy them in
-			// one call, as concatAccessors() does, rather than component by component.
-			const array = accessors.length === 1 ? accessors[0].getArray()! : null;
-			const canCopy =
-				!!array &&
-				array.BYTES_PER_ELEMENT === accessors[0].getComponentSize() &&
-				byteStride === accessors[0].getElementSize() * array.BYTES_PER_ELEMENT &&
-				array.byteLength >= byteLength;
-
 			// Allocate interleaved buffer view.
-			const buffer = canCopy
-				? new Uint8Array(array!.buffer, array!.byteOffset, byteLength).slice().buffer
-				: new ArrayBuffer(byteLength);
+			const byteLength = vertexCount * byteStride;
+			const buffer = new ArrayBuffer(byteLength);
 
-			if (!canCopy) {
+			if (accessors.length === 1 && byteLength === accessors[0].getByteLength()) {
+				const accessor = accessors[0];
+				const TypedArray = ComponentTypeToTypedArray[accessor.getComponentType()];
+				const array = new TypedArray(buffer);
+				array.set(accessor.getArray()!);
+			} else {
 				const view = new DataView(buffer);
 
 				// Write interleaved accessor data to the buffer view.
