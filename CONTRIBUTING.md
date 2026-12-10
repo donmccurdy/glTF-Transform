@@ -1,5 +1,17 @@
 # Contributing
 
+## AI Policy
+
+Contributors may use LLM-based tools, however:
+
+- A human must be in the loop when opening PRs and issues.
+- Bug reports and fixes must be identified and requested by a human.
+- Communication with project maintainers, including PR descriptions and comments, must be written by a human.
+
+I have limited time to review PRs and issues; I prefer to prioritize that time toward the needs of humans using the project, and not burnishing the GitHub resume of an AI tool. Disinterested automation scanning for bugs and filing PRs will be considered spam. If I suspect these rules have been broken, your issue or PR will be closed.
+
+## Quickstart
+
 This project consists of multiple NPM packages, managed in one repository with
 [Lerna](https://lerna.js.org/). All code, excluding Node.js-based tests, is written in TypeScript.
 I recommend using VSCode for linting and type information, which becomes especially helpful
@@ -42,7 +54,7 @@ While working, use `yarn run build:watch` to watch and rebuild code after change
 version of the CLI, run `npm link` (not `yarn link`!) within the `packages/cli` directory. Then
 `gltf-transform -h` will use local code instead of any global installation.
 
-### Pull requests
+## Pull requests
 
 Before adding new features or packages to the repository, please open an issue on GitHub to discuss
 your proposal. Some features may not fit the current scope of the project, or may be more than I am
@@ -55,7 +67,7 @@ certain situations. To accomplish that, some platform-specific resources (like i
 [HTMLCanvasElement](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API)) are passed into
 API functions by the user, rather than being created by the API directly.
 
-### Testing
+## Testing
 
 Unit tests use [`node:test`](https://nodejs.org/api/test.html).
 
@@ -73,7 +85,7 @@ node --test packages/functions/test/palette.test.ts
 node --test --watch packages/functions/test/palette.test.ts
 ```
 
-### Debugging
+## Debugging
 
 To use a debugger and step through tests using Chrome Developer Tools, add a `debugger;` statement to the body of the test, then run:
 
@@ -112,13 +124,13 @@ node test.ts
 yarn dlx tsx test.ts
 ```
 
-### Dependencies
+## Dependencies
 
 Runtime dependencies should be installed only to the sub-package in which they are needed. Any
 devDependencies are shared across all packages, and should be installed in the project root. Pull
 requests should omit any changes to `dist/*` and `yarn.lock` artifacts.
 
-### Documentation
+## Documentation
 
 Documentation and examples are written in JSDoc comments on the relevant classes and methods,
 processed with [greendoc](https://github.com/donmccurdy/greendoc), and rendered to a custom static site.
@@ -133,13 +145,13 @@ Certain JSDoc tags have notable meanings within this project:
   other packages in the glTF Transform monorepo.
 - `@experimental` tags indicate unstable APIs that do not yet follow SemVer conventions.
 
-### Roadmap
+## Roadmap
 
 glTF Transform supports the complete glTF 2.0 core format, and some extensions. Most official Khronos Group extensions (those prefixed with `KHR_`) will be implemented on a rolling basis — pull requests are very welcome. Multi-vendor extensions (prefixed with `EXT_`) may be included on a case-by-case basis. Single-vendor extensions (any other prefix) are unlikely to be included directly in the project, although glTF Transform does provide APIs to build and maintain implementations for those extensions externally.
 
 Suggestions and PRs for new [Functions](/functions) are also generally welcome.
 
-### Releasing
+## Releasing
 
 > NOTE: Only the maintainer can create new releases.
 
