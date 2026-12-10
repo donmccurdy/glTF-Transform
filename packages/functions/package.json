@@ -37,7 +37,7 @@
     "@gltf-transform/core": "^4.5.1",
     "@gltf-transform/extensions": "^4.5.1",
     "ktx-parse": "^1.1.0",
-    "ndarray": "^1.0.19",
+    "ndarray": "^1.1.1",
     "ndarray-lanczos": "^0.3.0",
     "ndarray-pixels": "^5.2.0"
   },
