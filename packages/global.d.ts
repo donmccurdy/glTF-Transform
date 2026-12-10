@@ -77,10 +77,3 @@ declare module 'gl-matrix/quat2' {
 	import type { quat2 } from 'gl-matrix';
 	export const create: typeof quat2.create;
 }
-
-/** Deno */
-
-declare const Deno: {
-	readFile: (path: string) => Promise<Uint8Array<ArrayBuffer>>;
-	readTextFile: (path: string) => Promise<string>;
-};

@@ -19,7 +19,7 @@ export {
 } from './constants.js';
 export { Document, type Transform, type TransformContext } from './document.js';
 export { Extension } from './extension.js';
-export { DenoIO, NodeIO, PlatformIO, ReaderContext, WebIO, WriterContext } from './io/index.js';
+export { NodeIO, PlatformIO, ReaderContext, WebIO, WriterContext } from './io/index.js';
 export type { JSONDocument } from './json-document.js';
 export {
 	Accessor,

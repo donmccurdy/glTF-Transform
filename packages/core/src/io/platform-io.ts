@@ -21,7 +21,7 @@ type PublicWriterOptions = Partial<Pick<WriterOptions, 'format' | 'basename'>>;
  * Methods are also available for converting in-memory representations of raw glTF files, both
  * binary (*Uint8Array*) and JSON ({@link JSONDocument}).
  *
- * For platform-specific implementations, see {@link NodeIO}, {@link WebIO}, and {@link DenoIO}.
+ * For platform-specific implementations, see {@link NodeIO} and {@link WebIO}.
  *
  * @privateRemarks TODO(v5): Consider renaming class to IO, AbstractIO, BaseIO, CommonIO, etc.
  *
