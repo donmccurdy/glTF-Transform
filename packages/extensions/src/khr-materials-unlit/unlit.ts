@@ -6,9 +6,9 @@ import { KHR_MATERIALS_UNLIT } from '../constants.js';
  */
 export class Unlit extends ExtensionProperty {
 	public static EXTENSION_NAME: typeof KHR_MATERIALS_UNLIT = KHR_MATERIALS_UNLIT;
-	public declare extensionName: typeof KHR_MATERIALS_UNLIT;
-	public declare propertyType: 'Unlit';
-	public declare parentTypes: [PropertyType.MATERIAL];
+	declare public extensionName: typeof KHR_MATERIALS_UNLIT;
+	declare public propertyType: 'Unlit';
+	declare public parentTypes: [PropertyType.MATERIAL];
 
 	protected init(): void {
 		this.extensionName = KHR_MATERIALS_UNLIT;

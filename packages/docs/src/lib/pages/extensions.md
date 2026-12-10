@@ -1,8 +1,8 @@
 ---
+
 title: Extensions | glTF Transform
 snippet: Extensions enhance a glTF Document with additional features and schema, beyond the core glTF specification. For example, extensions to…
 ---
-
 
 # Extensions
 
@@ -25,13 +25,13 @@ as prescribed by the extension itself.
 
 ## Khronos Extensions
 
-- [KHR_accessor_float16](/modules/extensions/classes/KHRAccessorFloat16) *(🧪 experimental)*
-- [KHR_accessor_float64](/modules/extensions/classes/KHRAccessorFloat64) *(🧪 experimental)*
+- [KHR_accessor_float16](/modules/extensions/classes/KHRAccessorFloat16) _(🧪 experimental)_
+- [KHR_accessor_float64](/modules/extensions/classes/KHRAccessorFloat64) _(🧪 experimental)_
 - [KHR_draco_mesh_compression](/modules/extensions/classes/KHRDracoMeshCompression)
 - [KHR_lights_punctual](/modules/extensions/classes/KHRLightsPunctual)
 - [KHR_materials_anisotropy](/modules/extensions/classes/KHRMaterialsAnisotropy)
 - [KHR_materials_clearcoat](/modules/extensions/classes/KHRMaterialsClearcoat)
-- [KHR_materials_diffuse_transmission](/modules/extensions/classes/KHRMaterialsDiffuseTransmission) *(🧪 experimental)*
+- [KHR_materials_diffuse_transmission](/modules/extensions/classes/KHRMaterialsDiffuseTransmission) _(🧪 experimental)_
 - [KHR_materials_dispersion](/modules/extensions/classes/KHRMaterialsDispersion)
 - [KHR_materials_emissive_strength](/modules/extensions/classes/KHRMaterialsEmissiveStrength)
 - [KHR_materials_ior](/modules/extensions/classes/KHRMaterialsIOR)
@@ -43,7 +43,7 @@ as prescribed by the extension itself.
 - [KHR_materials_unlit](/modules/extensions/classes/KHRMaterialsUnlit)
 - [KHR_materials_variants](/modules/extensions/classes/KHRMaterialsVariants)
 - [KHR_materials_volume](/modules/extensions/classes/KHRMaterialsVolume)
-- [KHR_mesh_primitive_restart](/modules/extensions/classes/KHRMeshPrimitiveRestart) *(🧪 experimental)*
+- [KHR_mesh_primitive_restart](/modules/extensions/classes/KHRMeshPrimitiveRestart) _(🧪 experimental)_
 - [KHR_mesh_quantization](/modules/extensions/classes/KHRMeshQuantization)
 - [KHR_node_visibility](/modules/extensions/classes/KHRNodeVisibility)
 - [KHR_texture_basisu](/modules/extensions/classes/KHRTextureBasisu)
@@ -52,10 +52,10 @@ as prescribed by the extension itself.
 
 ## Vendor Extensions
 
-- [EXT_mesh_features](/modules/extensions/classes/EXTMeshFeatures) *(🧪 experimental)*
+- [EXT_mesh_features](/modules/extensions/classes/EXTMeshFeatures) _(🧪 experimental)_
 - [EXT_mesh_gpu_instancing](/modules/extensions/classes/EXTMeshGPUInstancing)
 - [EXT_meshopt_compression](/modules/extensions/classes/EXTMeshoptCompression)
-- [EXT_structural_metadata](/modules/extensions/classes/EXTStructuralMetadata) *(🧪 experimental)*
+- [EXT_structural_metadata](/modules/extensions/classes/EXTStructuralMetadata) _(🧪 experimental)_
 - [EXT_texture_avif](/modules/extensions/classes/EXTTextureAVIF)
 - [EXT_texture_webp](/modules/extensions/classes/EXTTextureWebP)
 
@@ -96,12 +96,10 @@ import draco3d from 'draco3dgltf';
 
 // ...
 
-const io = new NodeIO()
-	.registerExtensions(KHRONOS_EXTENSIONS)
-	.registerDependencies({
-		'draco3d.decoder': await draco3d.createDecoderModule(), // Optional.
-		'draco3d.encoder': await draco3d.createEncoderModule(), // Optional.
-	});
+const io = new NodeIO().registerExtensions(KHRONOS_EXTENSIONS).registerDependencies({
+	'draco3d.decoder': await draco3d.createDecoderModule(), // Optional.
+	'draco3d.encoder': await draco3d.createEncoderModule(), // Optional.
+});
 
 const document = await io.read('compressed.glb');
 ```
@@ -163,7 +161,7 @@ class Emitter extends ExtensionProperty {
 		return Object.assign(super.getDefaults(), {
 			minVelocity: [1, 1, 1],
 			maxVelocity: [10, 10, 10],
-			meshes: []
+			meshes: [],
 		});
 	}
 
@@ -206,8 +204,7 @@ All ExtensionProperty instances associated with an Extension are available to th
 import { NodeIO } from '@gltf-transform/core';
 import { KHRONOS_EXTENSIONS } from '@gltf-transform/extensions';
 
-const io = new NodeIO()
-	.registerExtensions([...KHRONOS_EXTENSIONS, ParticleEmitter]);
+const io = new NodeIO().registerExtensions([...KHRONOS_EXTENSIONS, ParticleEmitter]);
 
 const document = await io.read('path/to/model.glb');
 ```

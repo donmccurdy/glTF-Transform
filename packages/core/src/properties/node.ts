@@ -47,7 +47,7 @@ interface INode extends IExtensibleProperty {
  * @category Properties
  */
 export class Node extends ExtensibleProperty<INode> {
-	public declare propertyType: PropertyType.NODE;
+	declare public propertyType: PropertyType.NODE;
 
 	protected init(): void {
 		this.propertyType = PropertyType.NODE;

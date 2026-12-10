@@ -59,7 +59,7 @@ interface IBuffer extends IExtensibleProperty {
  * @category Properties
  */
 export class Buffer extends ExtensibleProperty<IBuffer> {
-	public declare propertyType: PropertyType.BUFFER;
+	declare public propertyType: PropertyType.BUFFER;
 
 	protected init(): void {
 		this.propertyType = PropertyType.BUFFER;

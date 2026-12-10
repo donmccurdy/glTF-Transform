@@ -71,7 +71,7 @@ interface IRoot extends IExtensibleProperty {
  * @category Properties
  */
 export class Root extends ExtensibleProperty<IRoot> {
-	public declare propertyType: PropertyType.ROOT;
+	declare public propertyType: PropertyType.ROOT;
 
 	private readonly _extensions: Set<Extension> = new Set();
 

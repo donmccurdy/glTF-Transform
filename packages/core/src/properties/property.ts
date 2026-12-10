@@ -75,7 +75,7 @@ export abstract class Property<T extends IProperty = IProperty> extends GraphNod
 	 * @override
 	 * @hidden
 	 */
-	protected declare readonly graph: Graph<Property>;
+	declare protected readonly graph: Graph<Property>;
 
 	/** @hidden */
 	constructor(graph: Graph<Property>, name = '') {

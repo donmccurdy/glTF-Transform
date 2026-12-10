@@ -11,9 +11,9 @@ interface IMappingList extends IProperty {
  */
 export class MappingList extends ExtensionProperty<IMappingList> {
 	public static EXTENSION_NAME: typeof KHR_MATERIALS_VARIANTS = KHR_MATERIALS_VARIANTS;
-	public declare extensionName: typeof KHR_MATERIALS_VARIANTS;
-	public declare propertyType: 'MappingList';
-	public declare parentTypes: [PropertyType.PRIMITIVE];
+	declare public extensionName: typeof KHR_MATERIALS_VARIANTS;
+	declare public propertyType: 'MappingList';
+	declare public parentTypes: [PropertyType.PRIMITIVE];
 
 	protected init(): void {
 		this.extensionName = KHR_MATERIALS_VARIANTS;

@@ -1,4 +1,5 @@
 ---
+
 title: Functions | glTF Transform
 snippet: Common glTF modifications, written using the core API. Most of these functions are Transforms, applying a modification to the Document…
 ---
@@ -33,16 +34,16 @@ await document.transform(
 	dedup(),
 
 	// Custom transform.
-	backfaceCulling({cull: true}),
+	backfaceCulling({ cull: true }),
 );
 
 // Custom transform: enable/disable backface culling.
 function backfaceCulling(options) {
-  return (document) => {
-    for (const material of document.getRoot().listMaterials()) {
-      material.setDoubleSided(!options.cull);
-    }
-  };
+	return (document) => {
+		for (const material of document.getRoot().listMaterials()) {
+			material.setDoubleSided(!options.cull);
+		}
+	};
 }
 
 await io.write('output.glb', document);

@@ -47,7 +47,7 @@ interface IPrimitive extends IExtensibleProperty {
  * @category Properties
  */
 export class Primitive extends ExtensibleProperty<IPrimitive> {
-	public declare propertyType: PropertyType.PRIMITIVE;
+	declare public propertyType: PropertyType.PRIMITIVE;
 
 	/**********************************************************************************************
 	 * Constants.

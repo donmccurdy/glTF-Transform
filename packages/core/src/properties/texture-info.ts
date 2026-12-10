@@ -30,7 +30,7 @@ interface ITextureInfo extends IExtensibleProperty {
  * @category Properties
  */
 export class TextureInfo extends ExtensibleProperty<ITextureInfo> {
-	public declare propertyType: PropertyType.TEXTURE_INFO;
+	declare public propertyType: PropertyType.TEXTURE_INFO;
 
 	/**********************************************************************************************
 	 * Constants.

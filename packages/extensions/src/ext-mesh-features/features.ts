@@ -13,9 +13,9 @@ interface IFeatures extends IProperty {
  */
 export class Features extends ExtensionProperty<IFeatures> {
 	static override EXTENSION_NAME = EXT_MESH_FEATURES;
-	public declare extensionName: typeof EXT_MESH_FEATURES;
-	public declare propertyType: 'Features';
-	public declare parentTypes: [PropertyType.PRIMITIVE];
+	declare public extensionName: typeof EXT_MESH_FEATURES;
+	declare public propertyType: 'Features';
+	declare public parentTypes: [PropertyType.PRIMITIVE];
 
 	protected override init(): void {
 		this.extensionName = EXT_MESH_FEATURES;

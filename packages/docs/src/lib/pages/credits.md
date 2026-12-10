@@ -1,4 +1,5 @@
 ---
+
 title: Credits | glTF Transform
 snippet: The glTF Transform project is developed and maintained by Don McCurdy. Thanks to the individuals and companies who have supported the project through GitHub Sponsors or by…
 ---

@@ -22,9 +22,9 @@ const { R } = TextureChannel;
  */
 export class Transmission extends ExtensionProperty<ITransmission> {
 	public static EXTENSION_NAME: typeof KHR_MATERIALS_TRANSMISSION = KHR_MATERIALS_TRANSMISSION;
-	public declare extensionName: typeof KHR_MATERIALS_TRANSMISSION;
-	public declare propertyType: 'Transmission';
-	public declare parentTypes: [PropertyType.MATERIAL];
+	declare public extensionName: typeof KHR_MATERIALS_TRANSMISSION;
+	declare public propertyType: 'Transmission';
+	declare public parentTypes: [PropertyType.MATERIAL];
 
 	protected init(): void {
 		this.extensionName = KHR_MATERIALS_TRANSMISSION;

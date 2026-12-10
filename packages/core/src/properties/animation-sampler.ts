@@ -51,7 +51,7 @@ interface IAnimationSampler extends IExtensibleProperty {
  * @category Properties
  */
 export class AnimationSampler extends ExtensibleProperty<IAnimationSampler> {
-	public declare propertyType: PropertyType.ANIMATION_SAMPLER;
+	declare public propertyType: PropertyType.ANIMATION_SAMPLER;
 
 	/**********************************************************************************************
 	 * Constants.

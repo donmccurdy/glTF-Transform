@@ -26,9 +26,9 @@ const { R, G, B, A } = TextureChannel;
  */
 export class Sheen extends ExtensionProperty<ISheen> {
 	public static EXTENSION_NAME: typeof KHR_MATERIALS_SHEEN = KHR_MATERIALS_SHEEN;
-	public declare extensionName: typeof KHR_MATERIALS_SHEEN;
-	public declare propertyType: 'Sheen';
-	public declare parentTypes: [PropertyType.MATERIAL];
+	declare public extensionName: typeof KHR_MATERIALS_SHEEN;
+	declare public propertyType: 'Sheen';
+	declare public parentTypes: [PropertyType.MATERIAL];
 
 	protected init(): void {
 		this.extensionName = KHR_MATERIALS_SHEEN;

@@ -26,9 +26,9 @@ const { R, G, B, A } = TextureChannel;
  */
 export class Specular extends ExtensionProperty<ISpecular> {
 	public static EXTENSION_NAME: typeof KHR_MATERIALS_SPECULAR = KHR_MATERIALS_SPECULAR;
-	public declare extensionName: typeof KHR_MATERIALS_SPECULAR;
-	public declare propertyType: 'Specular';
-	public declare parentTypes: [PropertyType.MATERIAL];
+	declare public extensionName: typeof KHR_MATERIALS_SPECULAR;
+	declare public propertyType: 'Specular';
+	declare public parentTypes: [PropertyType.MATERIAL];
 
 	protected init(): void {
 		this.extensionName = KHR_MATERIALS_SPECULAR;

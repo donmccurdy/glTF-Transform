@@ -12,9 +12,9 @@ interface IMapping extends IProperty {
  */
 export class Mapping extends ExtensionProperty<IMapping> {
 	public static EXTENSION_NAME: typeof KHR_MATERIALS_VARIANTS = KHR_MATERIALS_VARIANTS;
-	public declare extensionName: typeof KHR_MATERIALS_VARIANTS;
-	public declare propertyType: 'Mapping';
-	public declare parentTypes: ['MappingList'];
+	declare public extensionName: typeof KHR_MATERIALS_VARIANTS;
+	declare public propertyType: 'Mapping';
+	declare public parentTypes: ['MappingList'];
 
 	protected init(): void {
 		this.extensionName = KHR_MATERIALS_VARIANTS;

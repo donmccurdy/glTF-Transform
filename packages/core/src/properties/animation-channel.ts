@@ -40,7 +40,7 @@ interface IAnimationChannel extends IExtensibleProperty {
  * @category Properties
  */
 export class AnimationChannel extends ExtensibleProperty<IAnimationChannel> {
-	public declare propertyType: PropertyType.ANIMATION_CHANNEL;
+	declare public propertyType: PropertyType.ANIMATION_CHANNEL;
 
 	/**********************************************************************************************
 	 * Constants.

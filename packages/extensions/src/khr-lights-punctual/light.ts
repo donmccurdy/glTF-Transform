@@ -17,9 +17,9 @@ type PunctualLightType = 'point' | 'spot' | 'directional';
  */
 export class Light extends ExtensionProperty<ILight> {
 	public static EXTENSION_NAME: typeof KHR_LIGHTS_PUNCTUAL = KHR_LIGHTS_PUNCTUAL;
-	public declare extensionName: typeof KHR_LIGHTS_PUNCTUAL;
-	public declare propertyType: 'Light';
-	public declare parentTypes: [PropertyType.NODE];
+	declare public extensionName: typeof KHR_LIGHTS_PUNCTUAL;
+	declare public propertyType: 'Light';
+	declare public parentTypes: [PropertyType.NODE];
 
 	/**********************************************************************************************
 	 * CONSTANTS.

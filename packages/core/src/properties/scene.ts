@@ -23,7 +23,7 @@ interface IScene extends IExtensibleProperty {
  * @category Properties
  */
 export class Scene extends ExtensibleProperty<IScene> {
-	public declare propertyType: PropertyType.SCENE;
+	declare public propertyType: PropertyType.SCENE;
 
 	protected init(): void {
 		this.propertyType = PropertyType.SCENE;

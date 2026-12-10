@@ -39,7 +39,7 @@ interface ICamera extends IExtensibleProperty {
  * @category Properties
  */
 export class Camera extends ExtensibleProperty<ICamera> {
-	public declare propertyType: PropertyType.CAMERA;
+	declare public propertyType: PropertyType.CAMERA;
 
 	/**********************************************************************************************
 	 * Constants.

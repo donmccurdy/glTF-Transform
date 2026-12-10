@@ -11,9 +11,9 @@ interface IEmissiveStrength extends IProperty {
  */
 export class EmissiveStrength extends ExtensionProperty<IEmissiveStrength> {
 	public static EXTENSION_NAME: typeof KHR_MATERIALS_EMISSIVE_STRENGTH = KHR_MATERIALS_EMISSIVE_STRENGTH;
-	public declare extensionName: typeof KHR_MATERIALS_EMISSIVE_STRENGTH;
-	public declare propertyType: 'EmissiveStrength';
-	public declare parentTypes: [PropertyType.MATERIAL];
+	declare public extensionName: typeof KHR_MATERIALS_EMISSIVE_STRENGTH;
+	declare public propertyType: 'EmissiveStrength';
+	declare public parentTypes: [PropertyType.MATERIAL];
 
 	protected init(): void {
 		this.extensionName = KHR_MATERIALS_EMISSIVE_STRENGTH;

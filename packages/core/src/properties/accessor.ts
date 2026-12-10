@@ -68,7 +68,7 @@ interface IAccessor extends IExtensibleProperty {
  * @category Properties
  */
 export class Accessor extends ExtensibleProperty<IAccessor> {
-	public declare propertyType: PropertyType.ACCESSOR;
+	declare public propertyType: PropertyType.ACCESSOR;
 
 	/**********************************************************************************************
 	 * Constants.

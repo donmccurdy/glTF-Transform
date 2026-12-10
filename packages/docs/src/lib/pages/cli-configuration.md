@@ -1,4 +1,5 @@
 ---
+
 title: Command-line configuration | glTF Transform
 snippet: Configuration installs custom commands or extensions in the CLI. Extensions will be available to any commands executed…
 ---
@@ -32,34 +33,38 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 // official implementations in the @gltf-transform/extensions package
 // for full usage.
 class GizmoExtension extends Extension {
- static EXTENSION_NAME = 'ACME_gizmo';
- extensionName = 'ACME_gizmo';
- write(context) { return this; }
- read(context) { return this; }
+	static EXTENSION_NAME = 'ACME_gizmo';
+	extensionName = 'ACME_gizmo';
+	write(context) {
+		return this;
+	}
+	read(context) {
+		return this;
+	}
 }
 
 export default {
- extensions: [...ALL_EXTENSIONS, GizmoExtension],
- onProgramReady: ({ program, io, Session }) => {
-     // Usage: https://caporal.io/
-     program
-         .command('custom', 'Custom command')
-         .help('Lorem ipsum dolorem...')
-         .argument('<input>', 'Path to read glTF 2.0 (.glb, .gltf) model')
-         .argument('<output>', 'Path to write output')
-         .action(({ args, options, logger }) =>
-         	Session.create(io, logger, args.input, args.output).transform(customTransform(options))
-         );
- },
+	extensions: [...ALL_EXTENSIONS, GizmoExtension],
+	onProgramReady: ({ program, io, Session }) => {
+		// Usage: https://caporal.io/
+		program
+			.command('custom', 'Custom command')
+			.help('Lorem ipsum dolorem...')
+			.argument('<input>', 'Path to read glTF 2.0 (.glb, .gltf) model')
+			.argument('<output>', 'Path to write output')
+			.action(({ args, options, logger }) =>
+				Session.create(io, logger, args.input, args.output).transform(customTransform(options)),
+			);
+	},
 };
 
 // Custom transform example; clears materials.
 function customTransform(options) {
- return async (document) => {
-     for (const material of document.getRoot().listMaterials()) {
-         material.dispose();
-     }
- };
+	return async (document) => {
+		for (const material of document.getRoot().listMaterials()) {
+			material.dispose();
+		}
+	};
 }
 ```
 

@@ -24,7 +24,7 @@ interface IPrimitiveTarget extends IExtensibleProperty {
  * @category Properties
  */
 export class PrimitiveTarget extends Property<IPrimitiveTarget> {
-	public declare propertyType: PropertyType.PRIMITIVE_TARGET;
+	declare public propertyType: PropertyType.PRIMITIVE_TARGET;
 
 	protected init(): void {
 		this.propertyType = PropertyType.PRIMITIVE_TARGET;

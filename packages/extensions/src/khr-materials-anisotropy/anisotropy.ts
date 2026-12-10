@@ -24,9 +24,9 @@ const { R, G, B } = TextureChannel;
  */
 export class Anisotropy extends ExtensionProperty<IAnisotropy> {
 	public static EXTENSION_NAME: typeof KHR_MATERIALS_ANISOTROPY = KHR_MATERIALS_ANISOTROPY;
-	public declare extensionName: typeof KHR_MATERIALS_ANISOTROPY;
-	public declare propertyType: 'Anisotropy';
-	public declare parentTypes: [PropertyType.MATERIAL];
+	declare public extensionName: typeof KHR_MATERIALS_ANISOTROPY;
+	declare public propertyType: 'Anisotropy';
+	declare public parentTypes: [PropertyType.MATERIAL];
 
 	protected init(): void {
 		this.extensionName = KHR_MATERIALS_ANISOTROPY;

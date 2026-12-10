@@ -59,7 +59,7 @@ interface IMaterial extends IExtensibleProperty {
  * @category Properties
  */
 export class Material extends ExtensibleProperty<IMaterial> {
-	public declare propertyType: PropertyType.MATERIAL;
+	declare public propertyType: PropertyType.MATERIAL;
 
 	/**********************************************************************************************
 	 * Constants.

@@ -27,7 +27,7 @@ interface ITexture extends IExtensibleProperty {
  * @category Properties
  */
 export class Texture extends ExtensibleProperty<ITexture> {
-	public declare propertyType: PropertyType.TEXTURE;
+	declare public propertyType: PropertyType.TEXTURE;
 
 	protected init(): void {
 		this.propertyType = PropertyType.TEXTURE;

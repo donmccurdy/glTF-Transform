@@ -138,9 +138,9 @@ interface IMeshPrimitiveStructuralMetadata extends IProperty {
  */
 export class StructuralMetadata extends ExtensionProperty<IStructuralMetadata> {
 	static override EXTENSION_NAME = EXT_STRUCTURAL_METADATA;
-	public declare extensionName: typeof EXT_STRUCTURAL_METADATA;
-	public declare propertyType: 'StructuralMetadata';
-	public declare parentTypes: [PropertyType.ROOT];
+	declare public extensionName: typeof EXT_STRUCTURAL_METADATA;
+	declare public propertyType: 'StructuralMetadata';
+	declare public parentTypes: [PropertyType.ROOT];
 
 	protected override init(): void {
 		this.extensionName = EXT_STRUCTURAL_METADATA;
@@ -210,9 +210,9 @@ export class StructuralMetadata extends ExtensionProperty<IStructuralMetadata> {
  */
 export class Schema extends ExtensionProperty<ISchema> {
 	static override EXTENSION_NAME = EXT_STRUCTURAL_METADATA;
-	public declare extensionName: typeof EXT_STRUCTURAL_METADATA;
-	public declare propertyType: 'Schema';
-	public declare parentTypes: ['StructuralMetadata'];
+	declare public extensionName: typeof EXT_STRUCTURAL_METADATA;
+	declare public propertyType: 'Schema';
+	declare public parentTypes: ['StructuralMetadata'];
 
 	protected override init(): void {
 		this.extensionName = EXT_STRUCTURAL_METADATA;
@@ -284,9 +284,9 @@ export class Schema extends ExtensionProperty<ISchema> {
  */
 export class Class extends ExtensionProperty<IClass> {
 	static override EXTENSION_NAME = EXT_STRUCTURAL_METADATA;
-	public declare extensionName: typeof EXT_STRUCTURAL_METADATA;
-	public declare propertyType: 'Class';
-	public declare parentTypes: ['Schema'];
+	declare public extensionName: typeof EXT_STRUCTURAL_METADATA;
+	declare public propertyType: 'Class';
+	declare public parentTypes: ['Schema'];
 
 	protected override init(): void {
 		this.extensionName = EXT_STRUCTURAL_METADATA;
@@ -329,9 +329,9 @@ export class Class extends ExtensionProperty<IClass> {
  */
 export class ClassProperty extends ExtensionProperty<IClassProperty> {
 	static override EXTENSION_NAME = EXT_STRUCTURAL_METADATA;
-	public declare extensionName: typeof EXT_STRUCTURAL_METADATA;
-	public declare propertyType: 'ClassProperty';
-	public declare parentTypes: ['Class'];
+	declare public extensionName: typeof EXT_STRUCTURAL_METADATA;
+	declare public propertyType: 'ClassProperty';
+	declare public parentTypes: ['Class'];
 
 	protected override init(): void {
 		this.extensionName = EXT_STRUCTURAL_METADATA;
@@ -463,9 +463,9 @@ export class ClassProperty extends ExtensionProperty<IClassProperty> {
  */
 export class Enum extends ExtensionProperty<IEnum> {
 	static override EXTENSION_NAME = EXT_STRUCTURAL_METADATA;
-	public declare extensionName: typeof EXT_STRUCTURAL_METADATA;
-	public declare propertyType: 'Enum';
-	public declare parentTypes: ['Schema'];
+	declare public extensionName: typeof EXT_STRUCTURAL_METADATA;
+	declare public propertyType: 'Enum';
+	declare public parentTypes: ['Schema'];
 
 	protected override init(): void {
 		this.extensionName = EXT_STRUCTURAL_METADATA;
@@ -513,9 +513,9 @@ export class Enum extends ExtensionProperty<IEnum> {
  */
 export class EnumValue extends ExtensionProperty<IEnumValue> {
 	static override EXTENSION_NAME = EXT_STRUCTURAL_METADATA;
-	public declare extensionName: typeof EXT_STRUCTURAL_METADATA;
-	public declare propertyType: 'EnumValue';
-	public declare parentTypes: ['Enum'];
+	declare public extensionName: typeof EXT_STRUCTURAL_METADATA;
+	declare public propertyType: 'EnumValue';
+	declare public parentTypes: ['Enum'];
 
 	protected override init(): void {
 		this.extensionName = EXT_STRUCTURAL_METADATA;
@@ -551,9 +551,9 @@ export class EnumValue extends ExtensionProperty<IEnumValue> {
  */
 export class PropertyTable extends ExtensionProperty<IPropertyTable> {
 	static override EXTENSION_NAME = EXT_STRUCTURAL_METADATA;
-	public declare extensionName: typeof EXT_STRUCTURAL_METADATA;
-	public declare propertyType: 'PropertyTable';
-	public declare parentTypes: ['StructuralMetadata'];
+	declare public extensionName: typeof EXT_STRUCTURAL_METADATA;
+	declare public propertyType: 'PropertyTable';
+	declare public parentTypes: ['StructuralMetadata'];
 
 	protected override init(): void {
 		this.extensionName = EXT_STRUCTURAL_METADATA;
@@ -602,9 +602,9 @@ export class PropertyTable extends ExtensionProperty<IPropertyTable> {
  */
 export class PropertyTableProperty extends ExtensionProperty<IPropertyTableProperty> {
 	static override EXTENSION_NAME = EXT_STRUCTURAL_METADATA;
-	public declare extensionName: typeof EXT_STRUCTURAL_METADATA;
-	public declare propertyType: 'PropertyTableProperty';
-	public declare parentTypes: ['PropertyTable'];
+	declare public extensionName: typeof EXT_STRUCTURAL_METADATA;
+	declare public propertyType: 'PropertyTableProperty';
+	declare public parentTypes: ['PropertyTable'];
 
 	protected override init(): void {
 		this.extensionName = EXT_STRUCTURAL_METADATA;
@@ -696,9 +696,9 @@ export class PropertyTableProperty extends ExtensionProperty<IPropertyTablePrope
  */
 export class PropertyTexture extends ExtensionProperty<IPropertyTexture> {
 	static override EXTENSION_NAME = EXT_STRUCTURAL_METADATA;
-	public declare extensionName: typeof EXT_STRUCTURAL_METADATA;
-	public declare propertyType: 'PropertyTexture';
-	public declare parentTypes: ['StructuralMetadata'];
+	declare public extensionName: typeof EXT_STRUCTURAL_METADATA;
+	declare public propertyType: 'PropertyTexture';
+	declare public parentTypes: ['StructuralMetadata'];
 
 	protected override init(): void {
 		this.extensionName = EXT_STRUCTURAL_METADATA;
@@ -740,9 +740,9 @@ export class PropertyTexture extends ExtensionProperty<IPropertyTexture> {
  */
 export class PropertyTextureProperty extends ExtensionProperty<IPropertyTextureProperty> {
 	static override EXTENSION_NAME = EXT_STRUCTURAL_METADATA;
-	public declare extensionName: typeof EXT_STRUCTURAL_METADATA;
-	public declare propertyType: 'PropertyTextureProperty';
-	public declare parentTypes: ['PropertyTexture'];
+	declare public extensionName: typeof EXT_STRUCTURAL_METADATA;
+	declare public propertyType: 'PropertyTextureProperty';
+	declare public parentTypes: ['PropertyTexture'];
 
 	protected override init(): void {
 		this.extensionName = EXT_STRUCTURAL_METADATA;
@@ -819,9 +819,9 @@ export class PropertyTextureProperty extends ExtensionProperty<IPropertyTextureP
  */
 export class PropertyAttribute extends ExtensionProperty<IPropertyAttribute> {
 	static override EXTENSION_NAME = EXT_STRUCTURAL_METADATA;
-	public declare extensionName: typeof EXT_STRUCTURAL_METADATA;
-	public declare propertyType: 'PropertyAttribute';
-	public declare parentTypes: ['StructuralMetadata'];
+	declare public extensionName: typeof EXT_STRUCTURAL_METADATA;
+	declare public propertyType: 'PropertyAttribute';
+	declare public parentTypes: ['StructuralMetadata'];
 
 	protected override init(): void {
 		this.extensionName = EXT_STRUCTURAL_METADATA;
@@ -863,9 +863,9 @@ export class PropertyAttribute extends ExtensionProperty<IPropertyAttribute> {
  */
 export class PropertyAttributeProperty extends ExtensionProperty<IPropertyAttributeProperty> {
 	static override EXTENSION_NAME = EXT_STRUCTURAL_METADATA;
-	public declare extensionName: typeof EXT_STRUCTURAL_METADATA;
-	public declare propertyType: 'PropertyAttributeProperty';
-	public declare parentTypes: ['PropertyAttribute'];
+	declare public extensionName: typeof EXT_STRUCTURAL_METADATA;
+	declare public propertyType: 'PropertyAttributeProperty';
+	declare public parentTypes: ['PropertyAttribute'];
 
 	protected override init(): void {
 		this.extensionName = EXT_STRUCTURAL_METADATA;
@@ -925,9 +925,9 @@ export class PropertyAttributeProperty extends ExtensionProperty<IPropertyAttrib
  */
 export class NodeStructuralMetadata extends ExtensionProperty<INodeStructuralMetadata> {
 	static override EXTENSION_NAME = EXT_STRUCTURAL_METADATA;
-	public declare extensionName: typeof EXT_STRUCTURAL_METADATA;
-	public declare propertyType: 'NodeStructuralMetadata';
-	public declare parentTypes: [PropertyType.NODE];
+	declare public extensionName: typeof EXT_STRUCTURAL_METADATA;
+	declare public propertyType: 'NodeStructuralMetadata';
+	declare public parentTypes: [PropertyType.NODE];
 
 	protected override init(): void {
 		this.extensionName = EXT_STRUCTURAL_METADATA;
@@ -961,9 +961,9 @@ export class NodeStructuralMetadata extends ExtensionProperty<INodeStructuralMet
  */
 export class MeshPrimitiveStructuralMetadata extends ExtensionProperty<IMeshPrimitiveStructuralMetadata> {
 	static override EXTENSION_NAME = EXT_STRUCTURAL_METADATA;
-	public declare extensionName: typeof EXT_STRUCTURAL_METADATA;
-	public declare propertyType: 'MeshPrimitiveStructuralMetadata';
-	public declare parentTypes: [PropertyType.PRIMITIVE];
+	declare public extensionName: typeof EXT_STRUCTURAL_METADATA;
+	declare public propertyType: 'MeshPrimitiveStructuralMetadata';
+	declare public parentTypes: [PropertyType.PRIMITIVE];
 
 	protected override init(): void {
 		this.extensionName = EXT_STRUCTURAL_METADATA;

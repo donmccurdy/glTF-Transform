@@ -28,9 +28,9 @@ const { R, G, B, A } = TextureChannel;
  */
 export class DiffuseTransmission extends ExtensionProperty<IDiffuseTransmission> {
 	public static EXTENSION_NAME: typeof KHR_MATERIALS_DIFFUSE_TRANSMISSION = KHR_MATERIALS_DIFFUSE_TRANSMISSION;
-	public declare extensionName: typeof KHR_MATERIALS_DIFFUSE_TRANSMISSION;
-	public declare propertyType: 'DiffuseTransmission';
-	public declare parentTypes: [PropertyType.MATERIAL];
+	declare public extensionName: typeof KHR_MATERIALS_DIFFUSE_TRANSMISSION;
+	declare public propertyType: 'DiffuseTransmission';
+	declare public parentTypes: [PropertyType.MATERIAL];
 
 	protected init(): void {
 		this.extensionName = KHR_MATERIALS_DIFFUSE_TRANSMISSION;

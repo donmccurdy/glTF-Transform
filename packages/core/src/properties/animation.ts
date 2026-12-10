@@ -46,7 +46,7 @@ interface IAnimation extends IExtensibleProperty {
  * @category Properties
  */
 export class Animation extends ExtensibleProperty<IAnimation> {
-	public declare propertyType: PropertyType.ANIMATION;
+	declare public propertyType: PropertyType.ANIMATION;
 
 	protected init(): void {
 		this.propertyType = PropertyType.ANIMATION;

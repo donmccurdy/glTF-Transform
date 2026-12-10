@@ -30,9 +30,9 @@ const { R, G, B } = TextureChannel;
  */
 export class Clearcoat extends ExtensionProperty<IClearcoat> {
 	public static EXTENSION_NAME: typeof KHR_MATERIALS_CLEARCOAT = KHR_MATERIALS_CLEARCOAT;
-	public declare extensionName: typeof KHR_MATERIALS_CLEARCOAT;
-	public declare propertyType: 'Clearcoat';
-	public declare parentTypes: [PropertyType.MATERIAL];
+	declare public extensionName: typeof KHR_MATERIALS_CLEARCOAT;
+	declare public propertyType: 'Clearcoat';
+	declare public parentTypes: [PropertyType.MATERIAL];
 
 	protected init(): void {
 		this.extensionName = KHR_MATERIALS_CLEARCOAT;

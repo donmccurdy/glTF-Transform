@@ -1,4 +1,5 @@
 ---
+
 title: Concepts | glTF Transform
 snippet: The glTF format defines high-level abstractions for concepts like scenes, nodes, meshes, and all other properties of a runtime 3D model…
 ---
@@ -34,27 +35,26 @@ In glTF Transform, the conceptual model of these [Root](/modules/core/classes/Ro
 
 ```typescript
 doc.getRoot()
-  .listMeshes()
-  .forEach((mesh) => {
-    console.log(mesh);
-  });
+	.listMeshes()
+	.forEach((mesh) => {
+		console.log(mesh);
+	});
 ```
 
 Positions in root-level arrays are fluid until the final glTF file is written, and references to properties are given by passing objects directly:
 
 ```typescript
 // Find an existing Mesh named 'Cog'.
-const mesh = doc.getRoot()
-  .listMeshes()
-  .find((mesh) => mesh.getName() === 'Cog');
+const mesh = doc
+	.getRoot()
+	.listMeshes()
+	.find((mesh) => mesh.getName() === 'Cog');
 
 // Instantiate a copy of the 'Cog' mesh at a new node, 'CogInstance1'.
-const cogNode = doc.createNode('CogInstance1')
-  .setMesh(mesh);
+const cogNode = doc.createNode('CogInstance1').setMesh(mesh);
 
 // Add the Node to a Scene.
-doc.listScenes()[0]
-  .addChild(cogNode);
+doc.listScenes()[0].addChild(cogNode);
 
 // List all references to the 'Cog' mesh.
 mesh.listParents(); // → [cogNode, ...]

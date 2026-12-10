@@ -28,9 +28,9 @@ const { R, G, B, A } = TextureChannel;
  */
 export class PBRSpecularGlossiness extends ExtensionProperty<IPBRSpecularGlossiness> {
 	public static EXTENSION_NAME: typeof KHR_MATERIALS_PBR_SPECULAR_GLOSSINESS = KHR_MATERIALS_PBR_SPECULAR_GLOSSINESS;
-	public declare extensionName: typeof KHR_MATERIALS_PBR_SPECULAR_GLOSSINESS;
-	public declare propertyType: 'PBRSpecularGlossiness';
-	public declare parentTypes: [PropertyType.MATERIAL];
+	declare public extensionName: typeof KHR_MATERIALS_PBR_SPECULAR_GLOSSINESS;
+	declare public propertyType: 'PBRSpecularGlossiness';
+	declare public parentTypes: [PropertyType.MATERIAL];
 
 	protected init(): void {
 		this.extensionName = KHR_MATERIALS_PBR_SPECULAR_GLOSSINESS;

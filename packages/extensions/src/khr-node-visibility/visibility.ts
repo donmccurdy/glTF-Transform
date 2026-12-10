@@ -10,9 +10,9 @@ interface IVisibility extends IProperty {
  */
 export class Visibility extends ExtensionProperty<IVisibility> {
 	public static EXTENSION_NAME: typeof KHR_NODE_VISIBILITY = KHR_NODE_VISIBILITY;
-	public declare extensionName: typeof KHR_NODE_VISIBILITY;
-	public declare propertyType: 'Visibility';
-	public declare parentTypes: [PropertyType.NODE];
+	declare public extensionName: typeof KHR_NODE_VISIBILITY;
+	declare public propertyType: 'Visibility';
+	declare public parentTypes: [PropertyType.NODE];
 
 	protected init(): void {
 		this.extensionName = KHR_NODE_VISIBILITY;

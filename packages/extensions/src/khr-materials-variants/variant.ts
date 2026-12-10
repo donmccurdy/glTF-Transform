@@ -6,9 +6,9 @@ import { KHR_MATERIALS_VARIANTS } from '../constants.js';
  */
 export class Variant extends ExtensionProperty {
 	public static EXTENSION_NAME: typeof KHR_MATERIALS_VARIANTS = KHR_MATERIALS_VARIANTS;
-	public declare extensionName: typeof KHR_MATERIALS_VARIANTS;
-	public declare propertyType: 'Variant';
-	public declare parentTypes: ['MappingList'];
+	declare public extensionName: typeof KHR_MATERIALS_VARIANTS;
+	declare public propertyType: 'Variant';
+	declare public parentTypes: ['MappingList'];
 
 	protected init(): void {
 		this.extensionName = KHR_MATERIALS_VARIANTS;

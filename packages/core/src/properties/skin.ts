@@ -20,7 +20,7 @@ interface ISkin extends IExtensibleProperty {
  * @category Properties
  */
 export class Skin extends ExtensibleProperty<ISkin> {
-	public declare propertyType: PropertyType.SKIN;
+	declare public propertyType: PropertyType.SKIN;
 
 	protected init(): void {
 		this.propertyType = PropertyType.SKIN;

@@ -10,9 +10,9 @@ interface IDispersion extends IProperty {
  */
 export class Dispersion extends ExtensionProperty<IDispersion> {
 	public static EXTENSION_NAME: typeof KHR_MATERIALS_DISPERSION = KHR_MATERIALS_DISPERSION;
-	public declare extensionName: typeof KHR_MATERIALS_DISPERSION;
-	public declare propertyType: 'Dispersion';
-	public declare parentTypes: [PropertyType.MATERIAL];
+	declare public extensionName: typeof KHR_MATERIALS_DISPERSION;
+	declare public propertyType: 'Dispersion';
+	declare public parentTypes: [PropertyType.MATERIAL];
 
 	protected init(): void {
 		this.extensionName = KHR_MATERIALS_DISPERSION;

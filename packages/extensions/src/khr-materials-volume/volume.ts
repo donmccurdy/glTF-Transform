@@ -25,9 +25,9 @@ const { G } = TextureChannel;
  */
 export class Volume extends ExtensionProperty<IVolume> {
 	public static EXTENSION_NAME: typeof KHR_MATERIALS_VOLUME = KHR_MATERIALS_VOLUME;
-	public declare extensionName: typeof KHR_MATERIALS_VOLUME;
-	public declare propertyType: 'Volume';
-	public declare parentTypes: [PropertyType.MATERIAL];
+	declare public extensionName: typeof KHR_MATERIALS_VOLUME;
+	declare public propertyType: 'Volume';
+	declare public parentTypes: [PropertyType.MATERIAL];
 
 	protected init(): void {
 		this.extensionName = KHR_MATERIALS_VOLUME;

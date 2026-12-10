@@ -40,7 +40,7 @@ interface IMesh extends IExtensibleProperty {
  * @category Properties
  */
 export class Mesh extends ExtensibleProperty<IMesh> {
-	public declare propertyType: PropertyType.MESH;
+	declare public propertyType: PropertyType.MESH;
 
 	protected init(): void {
 		this.propertyType = PropertyType.MESH;

@@ -10,9 +10,9 @@ interface IIOR extends IProperty {
  */
 export class IOR extends ExtensionProperty<IIOR> {
 	public static EXTENSION_NAME: typeof KHR_MATERIALS_IOR = KHR_MATERIALS_IOR;
-	public declare extensionName: typeof KHR_MATERIALS_IOR;
-	public declare propertyType: 'IOR';
-	public declare parentTypes: [PropertyType.MATERIAL];
+	declare public extensionName: typeof KHR_MATERIALS_IOR;
+	declare public propertyType: 'IOR';
+	declare public parentTypes: [PropertyType.MATERIAL];
 
 	protected init(): void {
 		this.extensionName = KHR_MATERIALS_IOR;

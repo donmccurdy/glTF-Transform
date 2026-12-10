@@ -26,9 +26,9 @@ interface IPacket extends IProperty {
  * Defines an XMP packet associated with a Document or Property. See {@link KHRXMP}.
  */
 export class Packet extends ExtensionProperty<IPacket> {
-	public declare propertyType: 'Packet';
-	public declare parentTypes: typeof PARENT_TYPES;
-	public declare extensionName: typeof KHR_XMP_JSON_LD;
+	declare public propertyType: 'Packet';
+	declare public parentTypes: typeof PARENT_TYPES;
+	declare public extensionName: typeof KHR_XMP_JSON_LD;
 	public static EXTENSION_NAME: typeof KHR_XMP_JSON_LD = KHR_XMP_JSON_LD;
 
 	protected init(): void {

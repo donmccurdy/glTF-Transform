@@ -7,7 +7,7 @@ import License from '$lib/components/license.svelte';
 [![Latest NPM release](https://img.shields.io/npm/v/@gltf-transform/core.svg)](https://www.npmjs.com/package/@gltf-transform/core)
 [![License](https://img.shields.io/badge/license-MIT-007ec6.svg)](https://github.com/donmccurdy/glTF-Transform/blob/main/LICENSE.md)
 
-*glTF 2.0 SDK for JavaScript and TypeScript, on Web and Node.js.*
+_glTF 2.0 SDK for JavaScript and TypeScript, on Web and Node.js._
 
 ## Introduction
 
@@ -38,12 +38,10 @@ import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import draco3d from 'draco3dgltf';
 
 // Configure I/O.
-const io = new NodeIO()
-    .registerExtensions(ALL_EXTENSIONS)
-    .registerDependencies({
-        'draco3d.decoder': await draco3d.createDecoderModule(), // Optional.
-        'draco3d.encoder': await draco3d.createEncoderModule(), // Optional.
-    });
+const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
+	'draco3d.decoder': await draco3d.createDecoderModule(), // Optional.
+	'draco3d.encoder': await draco3d.createEncoderModule(), // Optional.
+});
 
 // Read from URL.
 const document = await io.read('path/to/model.glb');
@@ -59,35 +57,35 @@ import { resample, prune, dedup, draco, textureCompress } from '@gltf-transform/
 import sharp from 'sharp'; // Node.js only.
 
 await document.transform(
-    // Losslessly resample animation frames.
-    resample(),
-    // Remove unused nodes, textures, or other data.
-    prune(),
-    // Remove duplicate vertex or texture data, if any.
-    dedup(),
-    // Compress mesh geometry with Draco.
-    draco(),
-    // Convert textures to WebP (Requires glTF Transform v3 and Node.js).
-    textureCompress({
-        encoder: sharp,
-        targetFormat: 'webp',
-        resize: [1024, 2024],
-    }),
-    // Custom transform.
-    backfaceCulling({cull: true}),
+	// Losslessly resample animation frames.
+	resample(),
+	// Remove unused nodes, textures, or other data.
+	prune(),
+	// Remove duplicate vertex or texture data, if any.
+	dedup(),
+	// Compress mesh geometry with Draco.
+	draco(),
+	// Convert textures to WebP (Requires glTF Transform v3 and Node.js).
+	textureCompress({
+		encoder: sharp,
+		targetFormat: 'webp',
+		resize: [1024, 2024],
+	}),
+	// Custom transform.
+	backfaceCulling({ cull: true }),
 );
 
 // Custom transform: enable/disable backface culling.
 function backfaceCulling(options) {
-    return (document) => {
-        for (const material of document.getRoot().listMaterials()) {
-            material.setDoubleSided(!options.cull);
-        }
-    };
+	return (document) => {
+		for (const material of document.getRoot().listMaterials()) {
+			material.setDoubleSided(!options.cull);
+		}
+	};
 }
 ```
 
-To learn how glTF Transform works, and the architecture of the scripting API, start with [Concepts](/concepts). To try out the scripting API without installing anything, visit [gltf.report/](https://gltf.report/), load a glTF model, and open the *Script* tab.
+To learn how glTF Transform works, and the architecture of the scripting API, start with [Concepts](/concepts). To try out the scripting API without installing anything, visit [gltf.report/](https://gltf.report/), load a glTF model, and open the _Script_ tab.
 
 ## Command-line API
 

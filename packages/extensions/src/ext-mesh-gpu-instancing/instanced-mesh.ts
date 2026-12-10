@@ -20,9 +20,9 @@ export const INSTANCE_ATTRIBUTE = 'INSTANCE_ATTRIBUTE';
  */
 export class InstancedMesh extends ExtensionProperty<IInstancedMesh> {
 	public static EXTENSION_NAME: typeof EXT_MESH_GPU_INSTANCING = EXT_MESH_GPU_INSTANCING;
-	public declare extensionName: typeof EXT_MESH_GPU_INSTANCING;
-	public declare propertyType: 'InstancedMesh';
-	public declare parentTypes: [PropertyType.NODE];
+	declare public extensionName: typeof EXT_MESH_GPU_INSTANCING;
+	declare public propertyType: 'InstancedMesh';
+	declare public parentTypes: [PropertyType.NODE];
 
 	protected init(): void {
 		this.extensionName = EXT_MESH_GPU_INSTANCING;

@@ -13,9 +13,9 @@ interface ITransform extends IProperty {
  */
 export class Transform extends ExtensionProperty<ITransform> {
 	public static EXTENSION_NAME: typeof KHR_TEXTURE_TRANSFORM = KHR_TEXTURE_TRANSFORM;
-	public declare extensionName: typeof KHR_TEXTURE_TRANSFORM;
-	public declare propertyType: 'Transform';
-	public declare parentTypes: [PropertyType.TEXTURE_INFO];
+	declare public extensionName: typeof KHR_TEXTURE_TRANSFORM;
+	declare public propertyType: 'Transform';
+	declare public parentTypes: [PropertyType.TEXTURE_INFO];
 
 	protected init(): void {
 		this.extensionName = KHR_TEXTURE_TRANSFORM;
