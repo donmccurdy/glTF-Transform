@@ -8,6 +8,10 @@
 
 - core: Removed DenoIO [#1884](https://github.com/donmccurdy/glTF-Transform/pull/1884)
 
+**Other:**
+
+- fix(functions): Keep TANGENT attribute when pruning attributes from primitives with anisotropic materials [#1885](https://github.com/donmccurdy/glTF-Transform/pull/1885)
+
 ## v4.x
 
 ### v4.5

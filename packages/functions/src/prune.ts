@@ -387,14 +387,17 @@ function listRequiredSemantics(
 		if (child instanceof ExtensionProperty) {
 			listRequiredSemantics(document, prim, child, semantics);
 		}
-
-		// TODO(#748): Does KHR_materials_anisotropy imply required vertex attributes?
 	}
 
 	const isLit = material instanceof Material && !material.getExtension('KHR_materials_unlit');
 	const isPoints = prim.getMode() === Primitive.Mode.POINTS;
 	if (isLit && !isPoints) {
 		semantics.add('NORMAL');
+	}
+
+	const isAnisotropic = material instanceof Material && material.getExtension('KHR_materials_anisotropy');
+	if (isAnisotropic) {
+		semantics.add('TANGENT');
 	}
 
 	return semantics;

@@ -1,7 +1,7 @@
 import { deepEqual, ok, strictEqual } from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { type Accessor, Document, Primitive, PropertyType } from '@gltf-transform/core';
-import { KHRMaterialsUnlit } from '@gltf-transform/extensions';
+import { KHRMaterialsAnisotropy, KHRMaterialsUnlit } from '@gltf-transform/extensions';
 import { prune } from '@gltf-transform/functions';
 import { logger } from '@gltf-transform/test-utils';
 import ndarray from 'ndarray';
@@ -274,6 +274,47 @@ describe('functions::prune', () => {
 		deepEqual(primTriangles.listSemantics(), ['POSITION', 'NORMAL'], 'triangles, keepAttributes=false');
 		deepEqual(primPoints.listSemantics(), ['POSITION'], 'points, keepAttributes=false');
 		deepEqual(primUnlit.listSemantics(), ['POSITION'], 'unlit, keepAttributes=false');
+	});
+
+	test('attributes - tangents', async () => {
+		const document = new Document().setLogger(logger);
+
+		const anisotropyExtension = document.createExtension<KHRMaterialsAnisotropy>(KHRMaterialsAnisotropy);
+		const material = document.createMaterial();
+		const materialAnisotropic = document
+			.createMaterial()
+			.setExtension('KHR_materials_anisotropy', anisotropyExtension.createAnisotropy());
+
+		const attribute = document.createAccessor().setArray(new Float32Array(12));
+		const primTriangles = document
+			.createPrimitive()
+			.setMaterial(material)
+			.setAttribute('POSITION', attribute)
+			.setAttribute('NORMAL', attribute)
+			.setAttribute('TANGENT', attribute)
+			.setMode(Primitive.Mode.TRIANGLES);
+		const primAnisotropic = primTriangles.clone().setMaterial(materialAnisotropic);
+		const mesh = document.createMesh().addPrimitive(primTriangles).addPrimitive(primAnisotropic);
+		const node = document.createNode().setMesh(mesh);
+		document.createScene().addChild(node);
+
+		await document.transform(prune({ keepAttributes: true, propertyTypes: [PropertyType.ACCESSOR] }));
+
+		deepEqual(primTriangles.listSemantics(), ['POSITION', 'NORMAL', 'TANGENT'], 'keepAttributes=true');
+		deepEqual(
+			primAnisotropic.listSemantics(),
+			['POSITION', 'NORMAL', 'TANGENT'],
+			'anisotropic, keepAttributes=true',
+		);
+
+		await document.transform(prune({ keepAttributes: false, propertyTypes: [PropertyType.ACCESSOR] }));
+
+		deepEqual(primTriangles.listSemantics(), ['POSITION', 'NORMAL'], 'keepAttributes=false');
+		deepEqual(
+			primAnisotropic.listSemantics(),
+			['POSITION', 'NORMAL', 'TANGENT'],
+			'anisotropic, keepAttributes=false',
+		);
 	});
 
 	test('solid textures', async () => {
