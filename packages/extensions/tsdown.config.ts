@@ -3,5 +3,5 @@ import baseConfig from '../../tsdown.config.ts';
 
 export default defineConfig({
 	...baseConfig,
-	deps: { skipNodeModulesBundle: true },
+	deps: { neverBundle: true },
 });
