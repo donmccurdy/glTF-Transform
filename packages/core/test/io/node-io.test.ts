@@ -202,6 +202,4 @@ const describeFn = () => {
 
 if (environment === Environment.NODE) {
 	describe('core::NodeIO', describeFn);
-} else if (environment === Environment.DENO) {
-	describe('core::DenoIO', describeFn);
 }

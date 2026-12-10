@@ -1,8 +1,14 @@
 # Changelog
 
-## v4.x
+## v5.x
 
-### v4.6 (🚧 Unreleased)
+### v5.0 (🚧 Unreleased)
+
+**Breaking changes:**
+
+- core: Removed DenoIO [#1884](https://github.com/donmccurdy/glTF-Transform/pull/1884)
+
+## v4.x
 
 ### v4.5
 

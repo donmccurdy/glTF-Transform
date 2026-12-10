@@ -30,7 +30,7 @@ Install the scripting packages:
 npm install --save @gltf-transform/core @gltf-transform/extensions @gltf-transform/functions
 ```
 
-Read and write glTF scenes with platform I/O utilities [WebIO](/modules/core/classes/WebIO), [NodeIO](/modules/core/classes/NodeIO), or [DenoIO](/modules/core/classes/DenoIO):
+Read and write glTF scenes with platform I/O utilities [WebIO](/modules/core/classes/WebIO) or [NodeIO](/modules/core/classes/NodeIO):
 
 ```typescript
 import { Document, NodeIO } from '@gltf-transform/core';
