@@ -12,7 +12,7 @@ import {
 } from '@gltf-transform/core';
 import type { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
 import { EXT_MESHOPT_COMPRESSION } from '../constants.js';
-import { EncoderMethod, type MeshoptBufferViewExtension, MeshoptFilter } from './constants.js';
+import { EncoderMethod, type MeshoptBufferViewExtension, MeshoptFilter, MeshoptMode } from './constants.js';
 import { isFallbackBuffer } from './decoder.js';
 import { getMeshoptFilter, getMeshoptMode, getTargetPath, prepareAccessor } from './encoder.js';
 
@@ -337,6 +337,13 @@ export class EXTMeshoptCompression extends Extension {
 			const usage = context.getAccessorUsage(accessor);
 			const parentID = context.accessorUsageGroupedByParent.has(usage) ? getParentID(accessor) : null;
 			const mode = getMeshoptMode(accessor, usage);
+
+			// Meshopt requires attribute strides divisible by 4, but glTF allows a byte stride only for
+			// vertex attributes. In other data (e.g. animation), readers would mistake padding for values.
+			const elementByteLength = accessor.getElementSize() * accessor.getComponentSize();
+			const isVertexData = usage === WriterContext.BufferViewUsage.ARRAY_BUFFER;
+			if (mode === MeshoptMode.ATTRIBUTES && !isVertexData && elementByteLength % 4 !== 0) continue;
+
 			const filter =
 				options.method === EncoderMethod.FILTER
 					? getMeshoptFilter(accessor, this.document)
