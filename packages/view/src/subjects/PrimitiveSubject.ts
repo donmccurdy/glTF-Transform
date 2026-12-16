@@ -30,6 +30,8 @@ export class PrimitiveSubject extends Subject<PrimitiveDef, MeshLike> {
 	protected indices = new RefObserver<AccessorDef, BufferAttribute>('indices', this._documentView);
 	protected attributes = new RefMapObserver<AccessorDef, BufferAttribute>('attributes', this._documentView);
 
+	private _defaultMaterial: Material | null = null;
+
 	constructor(documentView: DocumentViewSubjectAPI, def: PrimitiveDef) {
 		super(
 			documentView,
@@ -39,8 +41,12 @@ export class PrimitiveSubject extends Subject<PrimitiveDef, MeshLike> {
 		);
 
 		this.material.subscribe((material) => {
-			if (this.value.material !== material) {
-				this.value.material = material || DEFAULT_MATERIAL;
+			if (material) {
+				this._releaseDefaultMaterial();
+			}
+			const nextMaterial = material || this._requestDefaultMaterial();
+			if (this.value.material !== nextMaterial) {
+				this.value.material = nextMaterial;
 				this.publishAll();
 			}
 		});
@@ -57,6 +63,10 @@ export class PrimitiveSubject extends Subject<PrimitiveDef, MeshLike> {
 			}
 			for (const key in nextAttributes) {
 				geometry.setAttribute(semanticToAttributeName(key), nextAttributes[key]);
+			}
+			this.material.invalidate();
+			if (!this.material.getDef()) {
+				this._refreshDefaultMaterial();
 			}
 			this.publishAll();
 		});
@@ -82,7 +92,11 @@ export class PrimitiveSubject extends Subject<PrimitiveDef, MeshLike> {
 		if (getType(def) !== value.type) {
 			this.pool.releaseBase(value);
 			this.value = value = PrimitiveSubject.createValue(def, value.geometry, value.material, this.pool);
-			this.material.invalidate();
+			if (this.material.getDef()) {
+				this.material.invalidate();
+			} else {
+				this._refreshDefaultMaterial();
+			}
 		}
 	}
 
@@ -116,7 +130,40 @@ export class PrimitiveSubject extends Subject<PrimitiveDef, MeshLike> {
 		}
 	}
 
+	private _requestDefaultMaterial(): Material {
+		if (!this._defaultMaterial) {
+			this._defaultMaterial = this._documentView.materialPool.requestVariant(
+				DEFAULT_MATERIAL,
+				MaterialPool.createParams(this.def),
+			);
+		}
+		return this._defaultMaterial;
+	}
+
+	private _refreshDefaultMaterial(): void {
+		const prevMaterial = this._defaultMaterial;
+		const nextMaterial = this._documentView.materialPool.requestVariant(
+			DEFAULT_MATERIAL,
+			MaterialPool.createParams(this.def),
+		);
+		this._defaultMaterial = nextMaterial;
+		if (this.value.material === prevMaterial || this.value.material === DEFAULT_MATERIAL) {
+			this.value.material = nextMaterial;
+		}
+		if (prevMaterial) {
+			this._documentView.materialPool.releaseVariant(prevMaterial);
+		}
+	}
+
+	private _releaseDefaultMaterial(): void {
+		if (this._defaultMaterial) {
+			this._documentView.materialPool.releaseVariant(this._defaultMaterial);
+			this._defaultMaterial = null;
+		}
+	}
+
 	dispose() {
+		this._releaseDefaultMaterial();
 		this.value.geometry.dispose();
 		this.material.dispose();
 		this.indices.dispose();

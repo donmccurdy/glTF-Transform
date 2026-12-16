@@ -3,6 +3,7 @@ import { test } from 'node:test';
 import { Document, Primitive as PrimitiveDef } from '@gltf-transform/core';
 import { DocumentView, NullImageProvider } from '@gltf-transform/view';
 import { JSDOM } from 'jsdom';
+import type { BufferGeometry, Mesh, MeshStandardMaterial } from 'three';
 
 global.document = new JSDOM().window.document;
 const imageProvider = new NullImageProvider();
@@ -56,4 +57,35 @@ test('PrimitiveSubject', async () => {
 	primDef.dispose();
 
 	strictEqual(disposed.size, 1, 'dispose geometry');
+});
+
+test('PrimitiveSubject - default material params', async () => {
+	const document = new Document();
+	const position = document
+		.createAccessor()
+		.setType('VEC3')
+		.setArray(new Float32Array([0, 0, 0, 0, 0, 1, 0, 1, 0]));
+	const primDef = document.createPrimitive().setAttribute('POSITION', position);
+
+	const documentView = new DocumentView(document, { imageProvider });
+	let prim = documentView.view(primDef) as Mesh<BufferGeometry, MeshStandardMaterial>;
+
+	strictEqual(prim.material.name, '__DefaultMaterial', 'default material');
+	strictEqual(prim.material.flatShading, true, 'flatShading without NORMAL');
+
+	const normal = document
+		.createAccessor()
+		.setType('VEC3')
+		.setArray(new Float32Array([0, 0, 1, 0, 0, 1, 0, 0, 1]));
+	primDef.setAttribute('NORMAL', normal);
+	prim = documentView.view(primDef) as Mesh<BufferGeometry, MeshStandardMaterial>;
+
+	strictEqual(prim.material.flatShading, false, 'smooth shading with NORMAL');
+
+	primDef.setAttribute('NORMAL', null);
+	primDef.setMode(PrimitiveDef.Mode.POINTS);
+	prim = documentView.view(primDef) as Mesh<BufferGeometry, MeshStandardMaterial>;
+
+	strictEqual(prim.type, 'Points', 'Points');
+	strictEqual(prim.material.type, 'PointsMaterial', 'default material → PointsMaterial');
 });
