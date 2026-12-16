@@ -19,6 +19,7 @@ import {
 	type vec3,
 	type vec4,
 } from '@gltf-transform/core';
+import type { Transform as TextureTransform } from '@gltf-transform/extensions';
 import { mul as mulVec3 } from 'gl-matrix/vec3';
 import { add, create, len, mul, scale, sub } from 'gl-matrix/vec4';
 import type { NdArray } from 'ndarray';
@@ -350,6 +351,15 @@ function listUnusedSemantics(prim: Primitive | PrimitiveTarget, required: Set<st
 }
 
 /**
+ * Returns the texture coordinate index used by a TextureInfo, accounting for
+ * the KHR_texture_transform texCoord override.
+ */
+function getEffectiveTexCoord(textureInfo: TextureInfo): number {
+	const transform = textureInfo.getExtension<TextureTransform>('KHR_texture_transform');
+	return transform?.getTexCoord() ?? textureInfo.getTexCoord();
+}
+
+/**
  * Lists vertex attribute semantics required by a material. Does not include
  * attributes that would be used unconditionally, like POSITION or NORMAL.
  */
@@ -376,7 +386,7 @@ function listRequiredSemantics(
 
 		if (child instanceof TextureInfo) {
 			if (textureNames.has(name.replace(/Info$/, ''))) {
-				semantics.add(`TEXCOORD_${child.getTexCoord()}`);
+				semantics.add(`TEXCOORD_${getEffectiveTexCoord(child)}`);
 			}
 		}
 
@@ -416,15 +426,20 @@ function listRequiredSemantics(
 function shiftTexCoords(material: Material, prims: Primitive[]) {
 	// Create map from srcTexCoord → dstTexCoord.
 	const textureInfoList = listTextureInfoByMaterial(material);
-	const texCoordSet = new Set(textureInfoList.map((info: TextureInfo) => info.getTexCoord()));
+	const texCoordSet = new Set(textureInfoList.map(getEffectiveTexCoord));
 	const texCoordList = Array.from(texCoordSet).sort();
 	const texCoordMap = new Map(texCoordList.map((texCoord, index) => [texCoord, index]));
 	const semanticMap = new Map(texCoordList.map((texCoord, index) => [`TEXCOORD_${texCoord}`, `TEXCOORD_${index}`]));
 
 	// Update material.
 	for (const textureInfo of textureInfoList) {
-		const texCoord = textureInfo.getTexCoord();
-		textureInfo.setTexCoord(texCoordMap.get(texCoord)!);
+		const texCoord = getEffectiveTexCoord(textureInfo);
+		const dstTexCoord = texCoordMap.get(texCoord)!;
+		textureInfo.setTexCoord(dstTexCoord);
+		const transform = textureInfo.getExtension<TextureTransform>('KHR_texture_transform');
+		if (transform && transform.getTexCoord() != null) {
+			transform.setTexCoord(dstTexCoord);
+		}
 	}
 
 	// Update prims.

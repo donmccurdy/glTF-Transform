@@ -1,7 +1,7 @@
 import { deepEqual, ok, strictEqual } from 'node:assert/strict';
 import { describe, test } from 'node:test';
 import { type Accessor, Document, Primitive, PropertyType } from '@gltf-transform/core';
-import { KHRMaterialsAnisotropy, KHRMaterialsUnlit } from '@gltf-transform/extensions';
+import { KHRMaterialsAnisotropy, KHRMaterialsUnlit, KHRTextureTransform } from '@gltf-transform/extensions';
 import { prune } from '@gltf-transform/functions';
 import { logger } from '@gltf-transform/test-utils';
 import ndarray from 'ndarray';
@@ -239,6 +239,39 @@ describe('functions::prune', () => {
 
 		strictEqual(material.getBaseColorTextureInfo().getTexCoord(), 0, 'material.baseColorTexture.texCoord = 0');
 		strictEqual(material.getNormalTextureInfo().getTexCoord(), 1, 'material.normalTexture.texCoord → 1');
+	});
+
+	test('attributes - texcoords with KHR_texture_transform', async () => {
+		const document = new Document().setLogger(logger);
+		const transformExtension = document.createExtension(KHRTextureTransform);
+		const transform = transformExtension.createTransform().setTexCoord(1);
+
+		const texture = document.createTexture();
+		const material = document.createMaterial();
+		material
+			.setBaseColorTexture(texture)
+			.getBaseColorTextureInfo()
+			.setTexCoord(0)
+			.setExtension('KHR_texture_transform', transform);
+
+		const uv0 = document.createAccessor();
+		const uv1 = document.createAccessor();
+		const prim = document
+			.createPrimitive()
+			.setMaterial(material)
+			.setAttribute('POSITION', document.createAccessor())
+			.setAttribute('TEXCOORD_0', uv0)
+			.setAttribute('TEXCOORD_1', uv1);
+		document.createMesh().addPrimitive(prim);
+
+		await document.transform(prune({ keepAttributes: false, propertyTypes: [PropertyType.ACCESSOR] }));
+
+		strictEqual(uv0.isDisposed(), true, 'disposes unused TEXCOORD_0');
+		strictEqual(uv1.isDisposed(), false, 'keeps TEXCOORD_1 referenced by transform');
+		ok(prim.getAttribute('TEXCOORD_0') === uv1, 'TEXCOORD_1 shifted to TEXCOORD_0');
+		strictEqual(prim.getAttribute('TEXCOORD_1'), null, 'TEXCOORD_1 removed after shift');
+		strictEqual(transform.getTexCoord(), 0, 'transform.texCoord shifted to 0');
+		strictEqual(material.getBaseColorTextureInfo().getTexCoord(), 0, 'TextureInfo.texCoord normalized');
 	});
 
 	test('attributes - normals', async () => {
