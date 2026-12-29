@@ -1,16 +1,28 @@
-import { deepEqual, ok, strictEqual } from 'node:assert/strict';
+import { deepEqual, equal, ok, strictEqual } from 'node:assert/strict';
 import { describe, test } from 'node:test';
-import { Document, Extension, ExtensionProperty, PropertyType, type WriterContext } from '@gltf-transform/core';
+import {
+	Document,
+	Extension,
+	ExtensionProperty,
+	PropertyType,
+	type ReaderContext,
+	type WriterContext,
+} from '@gltf-transform/core';
 import { cloneDocument } from '@gltf-transform/functions';
 import { createPlatformIO } from '@gltf-transform/test-utils';
 
 const EXTENSION_NAME = 'TEST_node_gizmo';
+
+type GizmoDef = { isGizmo: true };
 
 class GizmoExtension extends Extension {
 	static EXTENSION_NAME = EXTENSION_NAME;
 	public extensionName = EXTENSION_NAME;
 	createGizmo() {
 		return new Gizmo(this.document.getGraph());
+	}
+	createSubGizmo() {
+		return new SubGizmo(this.document.getGraph());
 	}
 	write(context: WriterContext): this {
 		for (const node of this.document.getRoot().listNodes()) {
@@ -21,9 +33,9 @@ class GizmoExtension extends Extension {
 		}
 		return this;
 	}
-	read(context) {
+	read(context: ReaderContext) {
 		context.jsonDoc.json.nodes.forEach((nodeDef, index) => {
-			const extensionDef = nodeDef.extensions && nodeDef.extensions.TEST_node_gizmo;
+			const extensionDef = nodeDef.extensions && (nodeDef.extensions.TEST_node_gizmo as GizmoDef);
 			if (!extensionDef || !extensionDef.isGizmo) return;
 			const extension = this.document.createExtension(GizmoExtension) as GizmoExtension;
 			context.nodes[index].setExtension(EXTENSION_NAME, extension.createGizmo());
@@ -33,18 +45,28 @@ class GizmoExtension extends Extension {
 }
 
 class Gizmo extends ExtensionProperty {
-	declare extensionName: typeof EXTENSION_NAME;
-	declare propertyType: 'Gizmo';
-	declare parentTypes: [PropertyType.NODE];
-	init(): void {
+	public static EXTENSION_NAME = EXTENSION_NAME;
+	declare public extensionName: typeof EXTENSION_NAME;
+	declare public propertyType: 'Gizmo';
+	declare public parentTypes: [PropertyType.NODE];
+	init() {
 		this.extensionName = EXTENSION_NAME;
 		this.propertyType = 'Gizmo';
 		this.parentTypes = [PropertyType.NODE];
 	}
 }
 
-GizmoExtension.EXTENSION_NAME = EXTENSION_NAME;
-Gizmo.EXTENSION_NAME = EXTENSION_NAME;
+class SubGizmo extends ExtensionProperty {
+	public static EXTENSION_NAME = EXTENSION_NAME;
+	declare public extensionName: typeof EXTENSION_NAME;
+	declare public propertyType: 'SubGizmo';
+	declare public parentTypes: ['Gizmo'];
+	init() {
+		this.extensionName = EXTENSION_NAME;
+		this.propertyType = 'SubGizmo';
+		this.parentTypes = ['Gizmo'];
+	}
+}
 
 describe('core::Extension', () => {
 	test('list', () => {
@@ -247,5 +269,25 @@ describe('core::Extension', () => {
 		deepEqual(writeOrder, expectedOrder, 'write order (reversed)');
 		deepEqual(readOrder, expectedOrder, 'read order (reversed)');
 		deepEqual(extensionNamesReversed, ['A', 'B', 'C'], 'extension order (reversed)');
+	});
+
+	test('nesting', () => {
+		const document = new Document();
+		const extension = document.createExtension(GizmoExtension) as GizmoExtension;
+		const gizmo = extension.createGizmo();
+		const subgizmo = extension.createSubGizmo();
+
+		document.createNode().setExtension(EXTENSION_NAME, gizmo);
+		gizmo.setExtension(EXTENSION_NAME, subgizmo);
+
+		equal(subgizmo, gizmo.getExtension(EXTENSION_NAME), 'stores nested extension');
+		deepEqual(extension.listProperties(), [gizmo, subgizmo], 'lists extension properties');
+
+		const documentClone = cloneDocument(document);
+		const gizmoClone = documentClone.getRoot().listNodes()[0].getExtension(EXTENSION_NAME);
+		const subgizmoClone = gizmoClone.getExtension(EXTENSION_NAME);
+
+		equal(gizmoClone.propertyType, 'Gizmo', 'clones gizmo');
+		equal(subgizmoClone.propertyType, 'SubGizmo', 'clones subgizmo');
 	});
 });

@@ -7,6 +7,7 @@
 **Breaking changes:**
 
 - core: Removed DenoIO [#1884](https://github.com/donmccurdy/glTF-Transform/pull/1884)
+- core, extensions: Added support for nested extensions. Extension properties must now extend `IExtensibleProperty`, not `IProperty`. [#1868](https://github.com/donmccurdy/glTF-Transform/pull/1868)
 
 **Other:**
 
@@ -18,7 +19,7 @@
 
 **Features:**
 
- - feat(cli): Update KTX Software dependency to v4.4 [#1840](https://github.com/donmccurdy/glTF-Transform/pull/1840)
+- feat(cli): Update KTX Software dependency to v4.4 [#1840](https://github.com/donmccurdy/glTF-Transform/pull/1840)
 
 **Other:**
 
@@ -90,7 +91,7 @@ _Special thanks to [Brandon Jones](https://github.com/toji) for contributing the
 **Performance:**
 
 - core: Update to property-graph v3 [#1543](https://github.com/donmccurdy/glTF-Transform/pull/1543)
-	- Removes `.dispatch`, `.addEventListener`, and other event-related behaviors from `GraphEdge` class
+  - Removes `.dispatch`, `.addEventListener`, and other event-related behaviors from `GraphEdge` class
 
 **Other:**
 
@@ -105,19 +106,19 @@ _Special thanks to [Brandon Jones](https://github.com/toji) for contributing the
 
 - core: Renames `NodeIO#setAllowHttp` to `setAllowNetwork` [#1392](https://github.com/donmccurdy/glTF-Transform/pull/1392)
 - core: Removes `Document#merge` and `Document#clone` methods [#1375](https://github.com/donmccurdy/glTF-Transform/pull/1375)
-	- Use `mergeDocuments` and `cloneDocument` from `/functions` package
+  - Use `mergeDocuments` and `cloneDocument` from `/functions` package
 - core: Renames `bounds` to `getBounds` and moves from /core to /functions [#1340](https://github.com/donmccurdy/glTF-Transform/pull/1340)
 - core: Renames `Node#getParent` to `Node#getParentNode` and `Node#listNodeScenes` [#1211](https://github.com/donmccurdy/glTF-Transform/pull/1211)
-- core: Renames `MathUtils#denormalize` to `decodeNormalizedInt`, and `MathUtils#normalize` to `encodeNormalizedInt`  [#1211](https://github.com/donmccurdy/glTF-Transform/pull/1211)
+- core: Renames `MathUtils#denormalize` to `decodeNormalizedInt`, and `MathUtils#normalize` to `encodeNormalizedInt` [#1211](https://github.com/donmccurdy/glTF-Transform/pull/1211)
 - core,extensions: Removes hexadecimal getters/setters [#1211](https://github.com/donmccurdy/glTF-Transform/pull/1211)
-	- Use [`ColorUtils`](https://gltf-transform.dev/modules/core/classes/ColorUtils) instead
+  - Use [`ColorUtils`](https://gltf-transform.dev/modules/core/classes/ColorUtils) instead
 - extensions: Upgrade to `property-graph` v2 [#1141](https://github.com/donmccurdy/glTF-Transform/pull/1141)
-	- Affects implementations of custom extensions. See changes to official extensions in [#1141](https://github.com/donmccurdy/glTF-Transform/pull/1141)
+  - Affects implementations of custom extensions. See changes to official extensions in [#1141](https://github.com/donmccurdy/glTF-Transform/pull/1141)
 - functions: Removes 'overwrite' and 'skipIndices' options from `transformMesh()` and `transformPrimitive()` functions [#1397](https://github.com/donmccurdy/glTF-Transform/pull/1397)
 - functions: Removes lossy `weld()` options [#1357](https://github.com/donmccurdy/glTF-Transform/pull/1357)
 - functions: Merges `textureResize` into `textureCompress` function [#1211](https://github.com/donmccurdy/glTF-Transform/pull/1211)
 - cli: Update to Sharp v0.33 [#1402](https://github.com/donmccurdy/glTF-Transform/pull/1402)
-	- See [Sharp installation guide](https://sharp.pixelplumbing.com/install#cross-platform)
+  - See [Sharp installation guide](https://sharp.pixelplumbing.com/install#cross-platform)
 - cli: Upgrade to KTX-Software v4.3 [#1277](https://github.com/donmccurdy/glTF-Transform/pull/1277), [#1369](https://github.com/donmccurdy/glTF-Transform/pull/1369), [#1376](https://github.com/donmccurdy/glTF-Transform/pull/1376), [#1378](https://github.com/donmccurdy/glTF-Transform/pull/1378)
 - cli: Renames `--allow-http` to `--allow-net` [#1392](https://github.com/donmccurdy/glTF-Transform/pull/1392)
 - cli: Change default compression of `optimize` command to Meshopt [#1377](https://github.com/donmccurdy/glTF-Transform/pull/1377)
@@ -199,7 +200,7 @@ _Special thanks to [Brandon Jones](https://github.com/toji) for contributing the
 - Fix encoding of special characters in filenames when writing to disk [#1118](https://github.com/donmccurdy/glTF-Transform/pull/1118)
 - Fixed regression in quality of Draco compression [#1077](https://github.com/donmccurdy/glTF-Transform/pull/1077)
 - Updated `sharp` CLI dependency to address high-priority WebP vulnerability in libwebp
-    - See [CVE-2023-4863](https://github.com/advisories/GHSA-j7hp-h8jx-5ppr) and [CVE-2023-41064](https://github.com/advisories/GHSA-8c6q-gxj3-w77f)
+  - See [CVE-2023-4863](https://github.com/advisories/GHSA-j7hp-h8jx-5ppr) and [CVE-2023-41064](https://github.com/advisories/GHSA-8c6q-gxj3-w77f)
 
 ### v3.6 ([Milestone](https://github.com/donmccurdy/glTF-Transform/milestone/31))
 
@@ -326,7 +327,7 @@ _Special thanks to [@kzhsw](https://github.com/kzhsw) for help with performance 
 
 - Add `simplify()` function. [#655](https://github.com/donmccurdy/glTF-Transform/pull/655)
 - Add `ILogger` interface for user-specified logging. [#653](https://github.com/donmccurdy/glTF-Transform/pull/653)
-- Add support for `.extras`  on TextureInfo. [#646](https://github.com/donmccurdy/glTF-Transform/pull/646)
+- Add support for `.extras` on TextureInfo. [#646](https://github.com/donmccurdy/glTF-Transform/pull/646)
 - Show normalized attributes in `inspect()` output. [#638](https://github.com/donmccurdy/glTF-Transform/pull/638)
 
 ### v2.2 ([Milestone](https://github.com/donmccurdy/glTF-Transform/milestone/20))
@@ -386,7 +387,7 @@ _Special thanks to [@kzhsw](https://github.com/kzhsw) for help with performance 
 
 ### v1.0 ([Milestone](https://github.com/donmccurdy/glTF-Transform/milestone/13))
 
-*Stable release.*
+_Stable release._
 
 ## v0.x
 
