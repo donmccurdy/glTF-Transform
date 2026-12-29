@@ -177,49 +177,57 @@ export class GLTFWriter {
 			// Allocate interleaved buffer view.
 			const byteLength = vertexCount * byteStride;
 			const buffer = new ArrayBuffer(byteLength);
-			const view = new DataView(buffer);
 
-			// Write interleaved accessor data to the buffer view.
-			for (let i = 0; i < vertexCount; i++) {
-				let vertexByteOffset = 0;
-				for (const accessor of accessors) {
-					const elementSize = accessor.getElementSize();
-					const componentSize = accessor.getComponentSize();
-					const componentType = accessor.getComponentType();
-					const array = accessor.getArray()!;
-					for (let j = 0; j < elementSize; j++) {
-						const viewByteOffset = i * byteStride + vertexByteOffset + j * componentSize;
-						const value = array[i * elementSize + j];
-						switch (componentType) {
-							case Accessor.ComponentType.FLOAT:
-								view.setFloat32(viewByteOffset, value, true);
-								break;
-							case Accessor.ComponentType.BYTE:
-								view.setInt8(viewByteOffset, value);
-								break;
-							case Accessor.ComponentType.SHORT:
-								view.setInt16(viewByteOffset, value, true);
-								break;
-							case Accessor.ComponentType.UNSIGNED_BYTE:
-								view.setUint8(viewByteOffset, value);
-								break;
-							case Accessor.ComponentType.UNSIGNED_SHORT:
-								view.setUint16(viewByteOffset, value, true);
-								break;
-							case Accessor.ComponentType.UNSIGNED_INT:
-								view.setUint32(viewByteOffset, value, true);
-								break;
-							case Accessor.ComponentType.FLOAT16: // KHR_accessor_float16
-								view.setFloat16(viewByteOffset, value, true);
-								break;
-							case Accessor.ComponentType.FLOAT64: // KHR_accessor_float64
-								view.setFloat64(viewByteOffset, value, true);
-								break;
-							default:
-								throw new Error('Unexpected component type: ' + componentType);
+			if (accessors.length === 1 && byteLength === accessors[0].getByteLength()) {
+				const accessor = accessors[0];
+				const TypedArray = ComponentTypeToTypedArray[accessor.getComponentType()];
+				const array = new TypedArray(buffer);
+				array.set(accessor.getArray()!);
+			} else {
+				const view = new DataView(buffer);
+
+				// Write interleaved accessor data to the buffer view.
+				for (let i = 0; i < vertexCount; i++) {
+					let vertexByteOffset = 0;
+					for (const accessor of accessors) {
+						const elementSize = accessor.getElementSize();
+						const componentSize = accessor.getComponentSize();
+						const componentType = accessor.getComponentType();
+						const array = accessor.getArray()!;
+						for (let j = 0; j < elementSize; j++) {
+							const viewByteOffset = i * byteStride + vertexByteOffset + j * componentSize;
+							const value = array[i * elementSize + j];
+							switch (componentType) {
+								case Accessor.ComponentType.FLOAT:
+									view.setFloat32(viewByteOffset, value, true);
+									break;
+								case Accessor.ComponentType.BYTE:
+									view.setInt8(viewByteOffset, value);
+									break;
+								case Accessor.ComponentType.SHORT:
+									view.setInt16(viewByteOffset, value, true);
+									break;
+								case Accessor.ComponentType.UNSIGNED_BYTE:
+									view.setUint8(viewByteOffset, value);
+									break;
+								case Accessor.ComponentType.UNSIGNED_SHORT:
+									view.setUint16(viewByteOffset, value, true);
+									break;
+								case Accessor.ComponentType.UNSIGNED_INT:
+									view.setUint32(viewByteOffset, value, true);
+									break;
+								case Accessor.ComponentType.FLOAT16: // KHR_accessor_float16
+									view.setFloat16(viewByteOffset, value, true);
+									break;
+								case Accessor.ComponentType.FLOAT64: // KHR_accessor_float64
+									view.setFloat64(viewByteOffset, value, true);
+									break;
+								default:
+									throw new Error('Unexpected component type: ' + componentType);
+							}
 						}
+						vertexByteOffset += BufferUtils.padNumber(elementSize * componentSize);
 					}
-					vertexByteOffset += BufferUtils.padNumber(elementSize * componentSize);
 				}
 			}
 
