@@ -108,6 +108,29 @@ describe('extensions::EXTMeshoptCompression', () => {
 		deepEqual(Array.from(rtMarker.getArray()), sparseArray, '_SPARSE array');
 	});
 
+	test('encoding unaligned animation output', async () => {
+		const io = await createEncoderIO();
+
+		const doc = new Document();
+		doc.createExtension(EXTMeshoptCompression).setRequired(true);
+
+		const inputArray = [0, 1, 2, 3, 4];
+		const outputArray = [0, 1, 0, 1, 0];
+
+		const buffer = doc.createBuffer();
+		const input = doc.createAccessor().setArray(new Float32Array(inputArray)).setBuffer(buffer);
+		const output = doc.createAccessor().setArray(new Uint8Array(outputArray)).setBuffer(buffer);
+		const sampler = doc.createAnimationSampler().setInterpolation('STEP').setInput(input).setOutput(output);
+		const channel = doc.createAnimationChannel().setSampler(sampler);
+		doc.createAnimation().addSampler(sampler).addChannel(channel);
+
+		const rtDoc = await io.readBinary(await io.writeBinary(doc));
+		const rtSampler = rtDoc.getRoot().listAnimations()[0].listSamplers()[0];
+
+		deepEqual(Array.from(rtSampler.getInput().getArray()), inputArray, 'input array');
+		deepEqual(Array.from(rtSampler.getOutput().getArray()), outputArray, 'output array');
+	});
+
 	test('encoding grouped buffer views', async () => {
 		const io = await createEncoderIO();
 
