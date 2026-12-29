@@ -339,7 +339,9 @@ export class EXTMeshoptCompression extends Extension {
 			const mode = getMeshoptMode(accessor, usage);
 
 			// Meshopt requires attribute strides divisible by 4, but glTF allows a byte stride only for
-			// vertex attributes. In other data (e.g. animation), readers would mistake padding for values.
+			// vertex attributes. In other data (e.g. animation), padding is disallowed. See:
+			// 	- https://github.com/donmccurdy/glTF-Transform/pull/323#issuecomment-898791251
+			// 	- https://github.com/donmccurdy/glTF-Transform/pull/1887
 			const elementByteLength = accessor.getElementSize() * accessor.getComponentSize();
 			const isVertexData = usage === WriterContext.BufferViewUsage.ARRAY_BUFFER;
 			if (mode === MeshoptMode.ATTRIBUTES && !isVertexData && elementByteLength % 4 !== 0) continue;
