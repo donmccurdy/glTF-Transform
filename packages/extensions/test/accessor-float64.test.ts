@@ -47,7 +47,7 @@ describe('extensions::KHRAccessorFloat64', () => {
 
 			document.createExtension(KHRAccessorFloat64).setRequired(true);
 
-			// Odd-sized data before and between float64 accessors forces padding.
+			// Create mixed-size data before and between float64 accessors.
 			const buffer = document.createBuffer();
 			const indices = document
 				.createAccessor()
@@ -69,37 +69,40 @@ describe('extensions::KHRAccessorFloat64', () => {
 				.setType('VEC3')
 				.setArray(new Float64Array([0, 1, 2, 3, 4, 5, 6, 7, 8]))
 				.setBuffer(buffer);
-			// Unused accessor, written to a separate buffer view.
+
+			// Unused; written to a separate buffer view.
 			document
 				.createAccessor()
 				.setType('SCALAR')
 				.setArray(new Float64Array([1, 2, 3]))
 				.setBuffer(buffer);
+
 			const prim = document
 				.createPrimitive()
 				.setIndices(indices)
 				.setAttribute('COLOR_0', color)
 				.setAttribute('NORMAL', normal)
 				.setAttribute('POSITION', position);
+
 			document.createMesh().addPrimitive(prim);
 
 			const glb = await io.writeBinary(document);
 
-			// BIN chunk data must begin on an 8-byte boundary.
+			// BIN chunk must begin on an 8-byte boundary.
 			const view = new DataView(glb.buffer, glb.byteOffset, glb.byteLength);
 			const jsonByteLength = view.getUint32(12, true);
 			const binDataByteOffset = 12 + 8 + jsonByteLength + 8;
 			strictEqual(view.getUint32(binDataByteOffset - 4, true), 0x004e4942, 'BIN chunk');
 			strictEqual(binDataByteOffset % 8, 0, `${vertexLayout}: BIN chunk aligned`);
 
-			// Float64 accessors must be aligned to 8-byte boundaries within the buffer.
+			// F64 accessors must be aligned to 8-byte boundaries within the buffer.
 			const { json } = await io.binaryToJSON(glb);
 			for (const accessorDef of json.accessors!) {
 				const bufferViewDef = json.bufferViews![accessorDef.bufferView!];
-				const byteOffset = (bufferViewDef.byteOffset || 0) + (accessorDef.byteOffset || 0);
+				const byteOffset = (bufferViewDef.byteOffset) + (accessorDef.byteOffset);
 				if (accessorDef.componentType === Accessor.ComponentType.FLOAT64) {
 					strictEqual(byteOffset % 8, 0, `${vertexLayout}: float64 accessor aligned`);
-					strictEqual((bufferViewDef.byteStride || 8) % 8, 0, `${vertexLayout}: float64 stride aligned`);
+					strictEqual((bufferViewDef.byteStride ?? 8) % 8, 0, `${vertexLayout}: float64 stride aligned`);
 				}
 			}
 

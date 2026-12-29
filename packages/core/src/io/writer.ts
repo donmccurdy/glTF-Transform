@@ -160,26 +160,23 @@ export class GLTFWriter {
 			bufferByteAlignment: number
 		): BufferViewResult {
 			const vertexCount = accessors[0].getCount();
-			const attributeByteOffsets: number[] = [];
+			const accessorByteOffsets: number[] = [];
 			let byteStride = 0;
 
 			// Create accessor definitions, determining size and stride of final buffer view.
 			for (const accessor of accessors) {
 				const accessorDef = context.createAccessorDef(accessor);
 				accessorDef.bufferView = json.bufferViews!.length;
+				accessorDef.byteOffset = byteStride;
 
 				const elementSize = accessor.getElementSize();
 				const componentSize = accessor.getComponentSize();
-				byteStride = BufferUtils.padNumber(byteStride, bufferByteAlignment);
-				accessorDef.byteOffset = byteStride;
-				attributeByteOffsets.push(byteStride);
 				byteStride += BufferUtils.padNumber(elementSize * componentSize, bufferByteAlignment);
 
+				accessorByteOffsets.push(accessorDef.byteOffset);
 				context.accessorIndexMap.set(accessor, json.accessors!.length);
 				json.accessors!.push(accessorDef);
 			}
-
-			byteStride = BufferUtils.padNumber(byteStride, bufferByteAlignment);
 
 			// Allocate interleaved buffer view.
 			const byteLength = vertexCount * byteStride;
@@ -190,7 +187,7 @@ export class GLTFWriter {
 			for (let i = 0; i < vertexCount; i++) {
 				for (let k = 0; k < accessors.length; k++) {
 					const accessor = accessors[k];
-					const vertexByteOffset = attributeByteOffsets[k];
+					const vertexByteOffset = accessorByteOffsets[k];
 					const elementSize = accessor.getElementSize();
 					const componentSize = accessor.getComponentSize();
 					const componentType = accessor.getComponentType();
