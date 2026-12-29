@@ -99,7 +99,7 @@ describe('extensions::KHRAccessorFloat64', () => {
 			const { json } = await io.binaryToJSON(glb);
 			for (const accessorDef of json.accessors!) {
 				const bufferViewDef = json.bufferViews![accessorDef.bufferView!];
-				const byteOffset = (bufferViewDef.byteOffset) + (accessorDef.byteOffset);
+				const byteOffset = bufferViewDef.byteOffset + accessorDef.byteOffset;
 				if (accessorDef.componentType === Accessor.ComponentType.FLOAT64) {
 					strictEqual(byteOffset % 8, 0, `${vertexLayout}: float64 accessor aligned`);
 					strictEqual((bufferViewDef.byteStride ?? 8) % 8, 0, `${vertexLayout}: float64 stride aligned`);

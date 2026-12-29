@@ -157,7 +157,7 @@ export class GLTFWriter {
 			accessors: Accessor[],
 			bufferIndex: number,
 			bufferByteOffset: number,
-			bufferByteAlignment: number
+			bufferByteAlignment: number,
 		): BufferViewResult {
 			const vertexCount = accessors[0].getCount();
 			const accessorByteOffsets: number[] = [];
@@ -524,7 +524,13 @@ export class GLTFWriter {
 				} else if (usage === BufferViewUsage.ELEMENT_ARRAY_BUFFER) {
 					// (4) Indices.
 					const target = WriterContext.BufferViewTarget.ELEMENT_ARRAY_BUFFER;
-					const result = concatAccessors(groupAccessors, bufferIndex, bufferByteLength, byteAlignment, target);
+					const result = concatAccessors(
+						groupAccessors,
+						bufferIndex,
+						bufferByteLength,
+						byteAlignment,
+						target,
+					);
 					bufferByteLength += result.byteLength;
 					for (const buffer of result.buffers) {
 						buffers.push(buffer);
