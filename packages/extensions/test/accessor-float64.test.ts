@@ -51,7 +51,7 @@ describe('extensions::KHRAccessorFloat64', () => {
 			const buffer = document.createBuffer();
 			const indices = document
 				.createAccessor()
-				.setArray(new Uint16Array([0, 1, 2]))
+				.setArray(new Uint32Array([0, 1, 2]))
 				.setBuffer(buffer);
 			const color = document
 				.createAccessor()
