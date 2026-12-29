@@ -1,4 +1,5 @@
 import type { TypedArray } from '../constants.js';
+import type { Accessor } from '../properties/index.js';
 
 /**
  * *Common utilities for working with Uint8Array and Buffer objects.*
@@ -55,12 +56,12 @@ export class BufferUtils {
 	}
 
 	/**
-	 * Pads a Uint8Array to the next 4-byte boundary.
+	 * Pads a Uint8Array to the next 4-byte boundary, or other byte boundary if specified.
 	 *
 	 * Reference: [glTF → Data Alignment](https://github.com/KhronosGroup/glTF/tree/master/specification/2.0#data-alignment)
 	 */
-	static pad(srcArray: Uint8Array, paddingByte = 0): Uint8Array {
-		const paddedLength = this.padNumber(srcArray.byteLength);
+	static pad(srcArray: Uint8Array, paddingByte = 0, alignment = 4): Uint8Array {
+		const paddedLength = this.padNumber(srcArray.byteLength, alignment);
 		if (paddedLength === srcArray.byteLength) return srcArray;
 
 		const dstArray = new Uint8Array(paddedLength);
@@ -75,9 +76,32 @@ export class BufferUtils {
 		return dstArray;
 	}
 
-	/** Pads a number to 4-byte boundaries. */
-	static padNumber(v: number): number {
-		return Math.ceil(v / 4) * 4;
+	/** Pads a number to 4-byte boundaries, or other byte boundary if specified. */
+	static padNumber(v: number, byteAlign = 4): number {
+		return Math.ceil(v / byteAlign) * byteAlign;
+	}
+
+	/**
+	 * Appends zero-padding to a list of buffers, such that the next buffer begins at the
+	 * given byte alignment. Returns the byte length of the padding.
+	 * @hidden
+	 */
+	static _padBuffers(buffers: Uint8Array[], byteLength: number, byteAlign: number): number {
+		const paddingByteLength = BufferUtils.padNumber(byteLength, byteAlign) - byteLength;
+
+		if (paddingByteLength) {
+			buffers.push(new Uint8Array(paddingByteLength));
+		}
+
+		return paddingByteLength;
+	}
+
+	/**
+	 * Returns the byte alignment required by the given accessor, 4 or 8 bytes.
+	 * See: KHR_accessor_float64
+	 */
+	static _getByteAlignment(accessor: Accessor): 4 | 8 {
+		return accessor.getComponentSize() === 8 ? 8 : 4;
 	}
 
 	/** Returns true if given byte array instances are equal. */
