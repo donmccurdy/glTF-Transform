@@ -13,9 +13,9 @@ type ICurveNURBS = IExtensibleProperty & Record<BrepCurveNURBSAccessorKey, Acces
  */
 export class CurveNURBS extends ExtensionProperty<ICurveNURBS> {
 	public static EXTENSION_NAME: typeof KHR_BREP_CURVE_NURBS = KHR_BREP_CURVE_NURBS;
-	public declare extensionName: typeof KHR_BREP_CURVE_NURBS;
-	public declare propertyType: 'CurveNURBS';
-	public declare parentTypes: ['BrepArray'];
+	declare public extensionName: typeof KHR_BREP_CURVE_NURBS;
+	declare public propertyType: 'CurveNURBS';
+	declare public parentTypes: ['BrepArray'];
 
 	protected init(): void {
 		this.extensionName = KHR_BREP_CURVE_NURBS;

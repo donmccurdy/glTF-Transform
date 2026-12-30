@@ -13,9 +13,9 @@ type ISurfaceNURBS = IExtensibleProperty & Record<BrepSurfaceNURBSAccessorKey, A
  */
 export class SurfaceNURBS extends ExtensionProperty<ISurfaceNURBS> {
 	public static EXTENSION_NAME: typeof KHR_BREP_SURFACE_NURBS = KHR_BREP_SURFACE_NURBS;
-	public declare extensionName: typeof KHR_BREP_SURFACE_NURBS;
-	public declare propertyType: 'SurfaceNURBS';
-	public declare parentTypes: ['BrepArray'];
+	declare public extensionName: typeof KHR_BREP_SURFACE_NURBS;
+	declare public propertyType: 'SurfaceNURBS';
+	declare public parentTypes: ['BrepArray'];
 
 	protected init(): void {
 		this.extensionName = KHR_BREP_SURFACE_NURBS;

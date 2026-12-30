@@ -16,9 +16,9 @@ type IBrepArray = IExtensibleProperty & Record<BrepAccessorKey, Accessor>;
  */
 export class BrepArray extends ExtensionProperty<IBrepArray> {
 	public static EXTENSION_NAME: typeof KHR_BREP = KHR_BREP;
-	public declare extensionName: typeof KHR_BREP;
-	public declare propertyType: 'BrepArray';
-	public declare parentTypes: [PropertyType.NODE];
+	declare public extensionName: typeof KHR_BREP;
+	declare public propertyType: 'BrepArray';
+	declare public parentTypes: [PropertyType.NODE];
 
 	protected init(): void {
 		this.extensionName = KHR_BREP;
