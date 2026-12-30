@@ -30,12 +30,12 @@ export class CurveNURBS extends ExtensionProperty<ICurveNURBS> {
 		);
 	}
 
-	//
-
+	/** TODO(impl): Placeholder; per-accessor getters/setters to be added. */
 	getAccessor(name: RefKeys<ICurveNURBS>): Accessor {
 		return super.getRef(name) as Accessor;
 	}
 
+	/** TODO(impl): Placeholder; per-accessor getters/setters to be added. */
 	setAccessor(key: RefKeys<ICurveNURBS>, accessor: Accessor): this {
 		return super.setRef(key, accessor, { usage: BREP_ATTRIBUTE });
 	}

@@ -30,12 +30,12 @@ export class SurfaceNURBS extends ExtensionProperty<ISurfaceNURBS> {
 		);
 	}
 
-	//
-
+	/** TODO(impl): Placeholder; per-accessor getters/setters to be added. */
 	getAccessor(name: RefKeys<ISurfaceNURBS>): Accessor {
 		return super.getRef(name) as Accessor;
 	}
 
+	/** TODO(impl): Placeholder; per-accessor getters/setters to be added. */
 	setAccessor(key: RefKeys<ISurfaceNURBS>, accessor: Accessor): this {
 		return super.setRef(key, accessor, { usage: BREP_ATTRIBUTE });
 	}
