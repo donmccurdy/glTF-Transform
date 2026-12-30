@@ -2,75 +2,54 @@
 export const BREP_ATTRIBUTE = 'BREP_ATTRIBUTE';
 
 export const BREP_ACCESSOR_KEYS = [
-	/**
-	 * BREPs.
-	 */
+	// B-reps
 	'brepTolerance',
 	'brepExtent',
 	'brepRegionCount',
 
-	/**
-	 * Regions.
-	 */
+	// Regions
 	'regionShellCount',
 	'regionType',
 
-	/**
-	 * Shells.
-	 */
+	// Shells
 	'shellFaceuseCount',
 	'shellWireEdgeCount',
 	'shellPointType',
 	'shellPointPosition',
 
-	/**
-	 * Faceuses.
-	 */
+	// Face-uses
 	'faceuseFaceIndex',
 	'faceuseOrientation',
 
-	/**
-	 * Faces.
-	 */
+	// Faces
 	'faceLoopCount',
 	'faceSurfaceType',
 	'faceTrimType',
 	'faceRange',
 
-	/**
-	 * Loops.
-	 */
+	// Loops
 	'loopEdgeuseCount',
 	'loopVertexIndex',
 
-	/**
-	 * Edgeuses.
-	 */
+	// Edge-uses
 	'edgeuseEdgeIndex',
 	'edgeuseOrientation',
 	'edgeuseNextRadialEdgeuseIndex',
 	'edgeuseRadialEntryType',
 
-	/**
-	 * Edges.
-	 */
+	// Edges
 	'edgeCurveType',
 	'edgeRange',
 	'edgeVertexIndices',
 
-	/**
-	 * Wire Edges.
-	 */
+	// Wire edges
 	'wireEdgeCurveType',
 	'wireEdgeRange',
 	'wireEdgeVertexIndices',
 
-	/**
-	 * Vertices.
-	 * See OpenUSD Schema: BrepPointAPI
-	 */
+	// Vertices
 	'vertexPointType',
 	'vertexPointPosition',
 ] as const;
 
-export type BREPAccessorKey = (typeof BREP_ACCESSOR_KEYS)[number];
+export type BrepAccessorKey = (typeof BREP_ACCESSOR_KEYS)[number];

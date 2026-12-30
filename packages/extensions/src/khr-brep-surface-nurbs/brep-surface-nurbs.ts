@@ -7,13 +7,13 @@ import {
 	type WriterContext,
 } from '@gltf-transform/core';
 import { KHR_BREP, KHR_BREP_SURFACE_NURBS } from '../constants.js';
-import type { BREPRootDef } from '../khr-brep/brep.js';
-import type { BREPArray } from '../khr-brep/brep-array.js';
+import type { BrepRootDef } from '../khr-brep/brep.js';
+import type { BrepArray } from '../khr-brep/brep-array.js';
 import { BREP_ATTRIBUTE } from '../khr-brep/constants.js';
-import { BREP_SURFACE_NURBS_ACCESSOR_KEYS, type BREPSurfaceNURBSAccessorKey } from './constants.js';
+import { BREP_SURFACE_NURBS_ACCESSOR_KEYS, type BrepSurfaceNURBSAccessorKey } from './constants.js';
 import { SurfaceNURBS } from './surface-nurbs.js';
 
-interface BREPSurfaceNURBSDef extends GLTF.IProperty, Record<BREPSurfaceNURBSAccessorKey, number> {}
+interface BrepSurfaceNURBSDef extends GLTF.IProperty, Record<BrepSurfaceNURBSAccessorKey, number> {}
 
 /**
  * TODO.
@@ -21,7 +21,7 @@ interface BREPSurfaceNURBSDef extends GLTF.IProperty, Record<BREPSurfaceNURBSAcc
  * Properties:
  * - {@link SurfaceNURBS}
  */
-export class KHRBREPSurfaceNURBS extends Extension {
+export class KHRBrepSurfaceNURBS extends Extension {
 	public static readonly EXTENSION_NAME: typeof KHR_BREP_SURFACE_NURBS = KHR_BREP_SURFACE_NURBS;
 	public readonly extensionName: typeof KHR_BREP_SURFACE_NURBS = KHR_BREP_SURFACE_NURBS;
 	/** @hidden */
@@ -35,21 +35,21 @@ export class KHRBREPSurfaceNURBS extends Extension {
 	public read(context: ReaderContext): this {
 		const jsonDoc = context.jsonDoc;
 
-		const brepRootDef = jsonDoc.json.extensions?.[KHR_BREP] as BREPRootDef;
+		const brepRootDef = jsonDoc.json.extensions?.[KHR_BREP] as BrepRootDef;
 		if (!brepRootDef) return this;
 
 		const brepExtension = this.document
 			.getRoot()
 			.listExtensionsUsed()
 			.find((ext) => ext.extensionName === KHR_BREP)!;
-		const brepArrays = brepExtension.listProperties() as BREPArray[];
+		const brepArrays = brepExtension.listProperties() as BrepArray[];
 
 		for (let brepArrayIndex = 0; brepArrayIndex < brepRootDef.brepArrays.length; brepArrayIndex++) {
 			const brepArray = brepArrays[brepArrayIndex];
 			const brepArrayDef = brepRootDef.brepArrays[brepArrayIndex];
 
 			const brepSurfaceNURBSDef = brepArrayDef.extensions?.[KHR_BREP_SURFACE_NURBS] as
-				| BREPSurfaceNURBSDef
+				| BrepSurfaceNURBSDef
 				| undefined;
 			if (!brepSurfaceNURBSDef) continue;
 
@@ -70,7 +70,7 @@ export class KHRBREPSurfaceNURBS extends Extension {
 	public prewrite(context: WriterContext): this {
 		const graph = this.document.getGraph();
 
-		// Set usage for BREP accessors, so they are stored in separate buffer
+		// Set usage for B-rep accessors, so they are stored in separate buffer
 		// views grouped by parent reference.
 		context.accessorUsageGroupedByParent.add(BREP_ATTRIBUTE);
 		for (const prop of this.properties) {
@@ -89,7 +89,7 @@ export class KHRBREPSurfaceNURBS extends Extension {
 	public write(context: WriterContext): this {
 		const jsonDoc = context.jsonDoc;
 
-		const brepRootDef = jsonDoc.json.extensions?.[KHR_BREP] as BREPRootDef;
+		const brepRootDef = jsonDoc.json.extensions?.[KHR_BREP] as BrepRootDef;
 		if (!brepRootDef) return this;
 
 		const brepExtension = this.document
@@ -97,16 +97,16 @@ export class KHRBREPSurfaceNURBS extends Extension {
 			.listExtensionsUsed()
 			.find((ext) => ext.extensionName === KHR_BREP)!;
 
-		const { brepArrayIndexMap } = context.extensionData[KHR_BREP] as { brepArrayIndexMap: Map<BREPArray, number> };
+		const { brepArrayIndexMap } = context.extensionData[KHR_BREP] as { brepArrayIndexMap: Map<BrepArray, number> };
 
-		for (const brepArray of brepExtension.listProperties() as BREPArray[]) {
+		for (const brepArray of brepExtension.listProperties() as BrepArray[]) {
 			const brepArrayIndex = brepArrayIndexMap.get(brepArray)!;
 			const brepArrayDef = brepRootDef.brepArrays[brepArrayIndex]!;
 
 			const surface = brepArray.getExtension<SurfaceNURBS>(KHR_BREP_SURFACE_NURBS);
 			if (!surface) continue;
 
-			const surfaceDef = {} as Partial<BREPSurfaceNURBSDef>;
+			const surfaceDef = {} as Partial<BrepSurfaceNURBSDef>;
 			for (const key of BREP_SURFACE_NURBS_ACCESSOR_KEYS) {
 				const accessor = surface.getAccessor(key);
 				if (accessor) {

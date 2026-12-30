@@ -1,8 +1,4 @@
 export const BREP_SURFACE_NURBS_ACCESSOR_KEYS = [
-	/**
-	 * Surfaces.
-	 * See OpenUSD Schema: BrepSurfaceNurbAPI
-	 */
 	'surfaceNurbsVertexCountU',
 	'surfaceNurbsVertexCountV',
 	'surfaceNurbsControlVertices',
@@ -13,4 +9,4 @@ export const BREP_SURFACE_NURBS_ACCESSOR_KEYS = [
 	'surfaceNurbsWeights',
 ] as const;
 
-export type BREPSurfaceNURBSAccessorKey = (typeof BREP_SURFACE_NURBS_ACCESSOR_KEYS)[number];
+export type BrepSurfaceNURBSAccessorKey = (typeof BREP_SURFACE_NURBS_ACCESSOR_KEYS)[number];

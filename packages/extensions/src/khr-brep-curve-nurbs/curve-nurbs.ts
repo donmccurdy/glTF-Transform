@@ -2,25 +2,25 @@ import { type Accessor, ExtensionProperty, type IExtensibleProperty, type Nullab
 import type { RefKeys } from 'property-graph';
 import { KHR_BREP_CURVE_NURBS } from '../constants.js';
 import { BREP_ATTRIBUTE } from '../khr-brep/constants.js';
-import { BREP_CURVE_NURBS_ACCESSOR_KEYS, type BREPCurveNURBSAccessorKey } from './constants.js';
+import { BREP_CURVE_NURBS_ACCESSOR_KEYS, type BrepCurveNURBSAccessorKey } from './constants.js';
 
-type ICurveNURBS = IExtensibleProperty & Record<BREPCurveNURBSAccessorKey, Accessor>;
+type ICurveNURBS = IExtensibleProperty & Record<BrepCurveNURBSAccessorKey, Accessor>;
 
 /**
  * TODO.
  *
- * See {@link KHRBREPCurveNURBS}.
+ * See {@link KHRBrepCurveNURBS}.
  */
 export class CurveNURBS extends ExtensionProperty<ICurveNURBS> {
 	public static EXTENSION_NAME: typeof KHR_BREP_CURVE_NURBS = KHR_BREP_CURVE_NURBS;
 	public declare extensionName: typeof KHR_BREP_CURVE_NURBS;
 	public declare propertyType: 'CurveNURBS';
-	public declare parentTypes: ['BREPArray'];
+	public declare parentTypes: ['BrepArray'];
 
 	protected init(): void {
 		this.extensionName = KHR_BREP_CURVE_NURBS;
 		this.propertyType = 'CurveNURBS';
-		this.parentTypes = ['BREPArray'];
+		this.parentTypes = ['BrepArray'];
 	}
 
 	protected getDefaults(): Nullable<ICurveNURBS> {

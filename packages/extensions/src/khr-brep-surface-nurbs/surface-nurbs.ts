@@ -2,25 +2,25 @@ import { type Accessor, ExtensionProperty, type IExtensibleProperty, type Nullab
 import type { RefKeys } from 'property-graph';
 import { KHR_BREP_SURFACE_NURBS } from '../constants.js';
 import { BREP_ATTRIBUTE } from '../khr-brep/constants.js';
-import { BREP_SURFACE_NURBS_ACCESSOR_KEYS, type BREPSurfaceNURBSAccessorKey } from './constants.js';
+import { BREP_SURFACE_NURBS_ACCESSOR_KEYS, type BrepSurfaceNURBSAccessorKey } from './constants.js';
 
-type ISurfaceNURBS = IExtensibleProperty & Record<BREPSurfaceNURBSAccessorKey, Accessor>;
+type ISurfaceNURBS = IExtensibleProperty & Record<BrepSurfaceNURBSAccessorKey, Accessor>;
 
 /**
  * TODO.
  *
- * See {@link KHRBREPSurfaceNURBS}.
+ * See {@link KHRBrepSurfaceNURBS}.
  */
 export class SurfaceNURBS extends ExtensionProperty<ISurfaceNURBS> {
 	public static EXTENSION_NAME: typeof KHR_BREP_SURFACE_NURBS = KHR_BREP_SURFACE_NURBS;
 	public declare extensionName: typeof KHR_BREP_SURFACE_NURBS;
 	public declare propertyType: 'SurfaceNURBS';
-	public declare parentTypes: ['BREPArray'];
+	public declare parentTypes: ['BrepArray'];
 
 	protected init(): void {
 		this.extensionName = KHR_BREP_SURFACE_NURBS;
 		this.propertyType = 'SurfaceNURBS';
-		this.parentTypes = ['BREPArray'];
+		this.parentTypes = ['BrepArray'];
 	}
 
 	protected getDefaults(): Nullable<ISurfaceNURBS> {

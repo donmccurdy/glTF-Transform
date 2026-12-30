@@ -7,33 +7,33 @@ import {
 	type WriterContext,
 } from '@gltf-transform/core';
 import { KHR_BREP } from '../constants.js';
-import { BREPArray } from './brep-array.js';
-import { BREP_ACCESSOR_KEYS, BREP_ATTRIBUTE, type BREPAccessorKey } from './constants.js';
+import { BrepArray } from './brep-array.js';
+import { BREP_ACCESSOR_KEYS, BREP_ATTRIBUTE, type BrepAccessorKey } from './constants.js';
 
-export interface BREPRootDef extends GLTF.IProperty {
-	brepArrays: BREPArrayDef[];
+export interface BrepRootDef extends GLTF.IProperty {
+	brepArrays: BrepArrayDef[];
 }
 
-export interface BREPNodeDef extends GLTF.IProperty {
+export interface BrepNodeDef extends GLTF.IProperty {
 	brepArray: number;
 }
 
-export interface BREPArrayDef extends GLTF.IProperty, Record<BREPAccessorKey, number> {}
+export interface BrepArrayDef extends GLTF.IProperty, Record<BrepAccessorKey, number> {}
 
 /**
  * TODO.
  *
  * Properties:
- * - {@link BREPArray}
+ * - {@link BrepArray}
  */
-export class KHRBREP extends Extension {
+export class KHRBrep extends Extension {
 	public static readonly EXTENSION_NAME: typeof KHR_BREP = KHR_BREP;
 	public readonly extensionName: typeof KHR_BREP = KHR_BREP;
 	/** @hidden */
 	public readonly prewriteTypes: PropertyType[] = [PropertyType.ACCESSOR, PropertyType.MESH];
 
-	public createBREPArray(): BREPArray {
-		return new BREPArray(this.document.getGraph());
+	public createBrepArray(): BrepArray {
+		return new BrepArray(this.document.getGraph());
 	}
 
 	/** @hidden */
@@ -44,11 +44,11 @@ export class KHRBREP extends Extension {
 			return this;
 		}
 
-		const brepRootDef = jsonDoc.json.extensions![KHR_BREP] as BREPRootDef;
-		const brepArrays: BREPArray[] = [];
+		const brepRootDef = jsonDoc.json.extensions![KHR_BREP] as BrepRootDef;
+		const brepArrays: BrepArray[] = [];
 
 		for (const brepArrayDef of brepRootDef.brepArrays) {
-			const brepArray = this.createBREPArray();
+			const brepArray = this.createBrepArray();
 
 			for (const key of BREP_ACCESSOR_KEYS) {
 				if (!(key in brepArrayDef)) continue;
@@ -63,7 +63,7 @@ export class KHRBREP extends Extension {
 		nodeDefs.forEach((nodeDef, nodeIndex) => {
 			if (!nodeDef.extensions?.[KHR_BREP]) return;
 
-			const brepNodeDef = nodeDef.extensions[KHR_BREP] as BREPNodeDef;
+			const brepNodeDef = nodeDef.extensions[KHR_BREP] as BrepNodeDef;
 			const brepArray = brepArrays[brepNodeDef.brepArray];
 			const node = context.nodes[nodeIndex];
 
@@ -90,11 +90,11 @@ export class KHRBREP extends Extension {
 	private _prewriteAccessors(context: WriterContext): void {
 		const graph = this.document.getGraph();
 
-		// Set usage for BREP accessors, so they are stored in separate buffer
+		// Set usage for B-rep accessors, so they are stored in separate buffer
 		// views grouped by parent reference.
 		context.accessorUsageGroupedByParent.add(BREP_ATTRIBUTE);
 		for (const prop of this.properties) {
-			const brepArray = prop as BREPArray;
+			const brepArray = prop as BrepArray;
 			for (const child of graph.listChildren(brepArray)) {
 				if (child.propertyType === PropertyType.ACCESSOR) {
 					context.addAccessorToUsageGroup(child as Accessor, BREP_ATTRIBUTE);
@@ -104,25 +104,25 @@ export class KHRBREP extends Extension {
 	}
 
 	private _prewriteMeshes(context: WriterContext): void {
-		const brepArrayIndexMap = new Map<BREPArray, number>();
-		const brepArrayDefs: BREPArrayDef[] = [];
+		const brepArrayIndexMap = new Map<BrepArray, number>();
+		const brepArrayDefs: BrepArrayDef[] = [];
 
-		for (const brepArray of this.properties as Set<BREPArray>) {
-			const brepArrayDef: Partial<BREPArrayDef> = {};
+		for (const brepArray of this.properties as Set<BrepArray>) {
+			const brepArrayDef: Partial<BrepArrayDef> = {};
 			for (const key of BREP_ACCESSOR_KEYS) {
 				const accessor = brepArray.getAccessor(key);
 				if (accessor) {
 					brepArrayDef[key] = context.accessorIndexMap.get(accessor);
 				}
 			}
-			brepArrayDefs.push(brepArrayDef as BREPArrayDef);
+			brepArrayDefs.push(brepArrayDef as BrepArrayDef);
 			brepArrayIndexMap.set(brepArray, brepArrayDefs.length - 1);
 		}
 
 		const jsonDoc = context.jsonDoc;
 		if (brepArrayDefs.length > 0) {
 			jsonDoc.json.extensions ||= {};
-			jsonDoc.json.extensions[KHR_BREP] = { brepArrays: brepArrayDefs } satisfies BREPRootDef;
+			jsonDoc.json.extensions[KHR_BREP] = { brepArrays: brepArrayDefs } satisfies BrepRootDef;
 		}
 
 		context.extensionData[KHR_BREP] = { brepArrayIndexMap };
@@ -132,17 +132,17 @@ export class KHRBREP extends Extension {
 	public write(context: WriterContext): this {
 		const jsonDoc = context.jsonDoc;
 
-		const { brepArrayIndexMap } = context.extensionData[KHR_BREP] as { brepArrayIndexMap: Map<BREPArray, number> };
+		const { brepArrayIndexMap } = context.extensionData[KHR_BREP] as { brepArrayIndexMap: Map<BrepArray, number> };
 
 		for (const node of this.document.getRoot().listNodes()) {
-			const brepArray = node.getExtension<BREPArray>(KHR_BREP);
+			const brepArray = node.getExtension<BrepArray>(KHR_BREP);
 			if (!brepArray) continue;
 
 			const nodeIndex = context.nodeIndexMap.get(node)!;
 			const nodeDef = jsonDoc.json.nodes![nodeIndex];
 
 			nodeDef.extensions ||= {};
-			nodeDef.extensions[KHR_BREP] = { brepArray: brepArrayIndexMap.get(brepArray)! } satisfies BREPNodeDef;
+			nodeDef.extensions[KHR_BREP] = { brepArray: brepArrayIndexMap.get(brepArray)! } satisfies BrepNodeDef;
 		}
 
 		return this;

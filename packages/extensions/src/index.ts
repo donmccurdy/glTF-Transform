@@ -7,9 +7,9 @@ import { EXTTextureAVIF } from './ext-texture-avif/index.js';
 import { EXTTextureWebP } from './ext-texture-webp/index.js';
 import { KHRAccessorFloat16 } from './khr-accessor-float16/index.js';
 import { KHRAccessorFloat64 } from './khr-accessor-float64/index.js';
-import { KHRBREP } from './khr-brep/index.js';
-import { KHRBREPCurveNURBS } from './khr-brep-curve-nurbs/index.js';
-import { KHRBREPSurfaceNURBS } from './khr-brep-surface-nurbs/index.js';
+import { KHRBrep } from './khr-brep/index.js';
+import { KHRBrepCurveNURBS } from './khr-brep-curve-nurbs/index.js';
+import { KHRBrepSurfaceNURBS } from './khr-brep-surface-nurbs/index.js';
 import { KHRDracoMeshCompression } from './khr-draco-mesh-compression/index.js';
 import { KHRLightsPunctual } from './khr-lights-punctual/index.js';
 import { KHRMaterialsAnisotropy } from './khr-materials-anisotropy/index.js';
@@ -36,9 +36,9 @@ import { KHRXMP } from './khr-xmp-json-ld/index.js';
 export const KHRONOS_EXTENSIONS: (typeof Extension)[] = [
 	KHRAccessorFloat16,
 	KHRAccessorFloat64,
-	KHRBREP,
-	KHRBREPCurveNURBS,
-	KHRBREPSurfaceNURBS,
+	KHRBrep,
+	KHRBrepCurveNURBS,
+	KHRBrepSurfaceNURBS,
 	KHRDracoMeshCompression,
 	KHRLightsPunctual,
 	KHRMaterialsAnisotropy,
