@@ -20,6 +20,8 @@ import {
 } from './properties/index.js';
 import { type ILogger, Logger } from './utils/index.js';
 
+const $document = Symbol.for('@gltf-transform/core/Document');
+
 export interface TransformContext {
 	stack: string[];
 }
@@ -72,17 +74,11 @@ export type Transform = (doc: Document, context?: TransformContext) => void;
  *
  * @category Documents
  */
-export class Document {
-	private _graph: Graph<Property> = new Graph<Property>();
-	private _root: Root = new Root(this._graph);
+export class Document extends Graph<Property> {
+	/** Identifies documents across independently loaded copies of the package. @internal */
+	readonly [$document] = true;
+	private _root: Root = new Root(this);
 	private _logger: ILogger = Logger.DEFAULT_INSTANCE;
-
-	/**
-	 * Enables lookup of a Document from its Graph. For internal use, only.
-	 * @internal
-	 * @experimental
-	 */
-	private static _GRAPH_DOCUMENTS = new WeakMap<Graph<Property>, Document>();
 
 	/**
 	 * Returns the Document associated with a given Graph, if any.
@@ -90,12 +86,7 @@ export class Document {
 	 * @experimental
 	 */
 	public static fromGraph(graph: Graph<Property>): Document | null {
-		return Document._GRAPH_DOCUMENTS.get(graph) || null;
-	}
-
-	/** Creates a new Document, representing an empty glTF asset. */
-	public constructor() {
-		Document._GRAPH_DOCUMENTS.set(this._graph, this);
+		return $document in graph ? (graph as Document) : null;
 	}
 
 	/** Returns the glTF {@link Root} property. */
@@ -108,7 +99,7 @@ export class Document {
 	 * @hidden
 	 */
 	public getGraph(): Graph<Property> {
-		return this._graph;
+		return this;
 	}
 
 	/** Returns the {@link Logger} instance used for any operations performed on this document. */
@@ -218,27 +209,27 @@ export class Document {
 
 	/** Creates a new {@link Scene} attached to this document's {@link Root}. */
 	createScene(name = ''): Scene {
-		return new Scene(this._graph, name);
+		return new Scene(this, name);
 	}
 
 	/** Creates a new {@link Node} attached to this document's {@link Root}. */
 	createNode(name = ''): Node {
-		return new Node(this._graph, name);
+		return new Node(this, name);
 	}
 
 	/** Creates a new {@link Camera} attached to this document's {@link Root}. */
 	createCamera(name = ''): Camera {
-		return new Camera(this._graph, name);
+		return new Camera(this, name);
 	}
 
 	/** Creates a new {@link Skin} attached to this document's {@link Root}. */
 	createSkin(name = ''): Skin {
-		return new Skin(this._graph, name);
+		return new Skin(this, name);
 	}
 
 	/** Creates a new {@link Mesh} attached to this document's {@link Root}. */
 	createMesh(name = ''): Mesh {
-		return new Mesh(this._graph, name);
+		return new Mesh(this, name);
 	}
 
 	/**
@@ -246,7 +237,7 @@ export class Document {
 	 * for use and export; they are not otherwise associated with a {@link Root}.
 	 */
 	createPrimitive(): Primitive {
-		return new Primitive(this._graph);
+		return new Primitive(this);
 	}
 
 	/**
@@ -254,22 +245,22 @@ export class Document {
 	 * {@link Primitive} for use and export; they are not otherwise associated with a {@link Root}.
 	 */
 	createPrimitiveTarget(name = ''): PrimitiveTarget {
-		return new PrimitiveTarget(this._graph, name);
+		return new PrimitiveTarget(this, name);
 	}
 
 	/** Creates a new {@link Material} attached to this document's {@link Root}. */
 	createMaterial(name = ''): Material {
-		return new Material(this._graph, name);
+		return new Material(this, name);
 	}
 
 	/** Creates a new {@link Texture} attached to this document's {@link Root}. */
 	createTexture(name = ''): Texture {
-		return new Texture(this._graph, name);
+		return new Texture(this, name);
 	}
 
 	/** Creates a new {@link Animation} attached to this document's {@link Root}. */
 	createAnimation(name = ''): Animation {
-		return new Animation(this._graph, name);
+		return new Animation(this, name);
 	}
 
 	/**
@@ -277,7 +268,7 @@ export class Document {
 	 * for use and export; they are not otherwise associated with a {@link Root}.
 	 */
 	createAnimationChannel(name = ''): AnimationChannel {
-		return new AnimationChannel(this._graph, name);
+		return new AnimationChannel(this, name);
 	}
 
 	/**
@@ -285,7 +276,7 @@ export class Document {
 	 * for use and export; they are not otherwise associated with a {@link Root}.
 	 */
 	createAnimationSampler(name = ''): AnimationSampler {
-		return new AnimationSampler(this._graph, name);
+		return new AnimationSampler(this, name);
 	}
 
 	/** Creates a new {@link Accessor} attached to this document's {@link Root}. */
@@ -293,11 +284,11 @@ export class Document {
 		if (!buffer) {
 			buffer = this.getRoot().listBuffers()[0];
 		}
-		return new Accessor(this._graph, name).setBuffer(buffer);
+		return new Accessor(this, name).setBuffer(buffer);
 	}
 
 	/** Creates a new {@link Buffer} attached to this document's {@link Root}. */
 	createBuffer(name = ''): Buffer {
-		return new Buffer(this._graph, name);
+		return new Buffer(this, name);
 	}
 }
